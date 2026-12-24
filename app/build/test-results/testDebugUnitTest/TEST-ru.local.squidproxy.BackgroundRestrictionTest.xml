@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ru.local.squidproxy.BackgroundRestrictionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-24T01:04:12.243Z" hostname="codespaces-575783" time="0.01">
+  <properties/>
+  <testcase name="warnsOnlyWhenAndroidRestrictsBackgroundAndBatteryIsNotIgnored" classname="ru.local.squidproxy.BackgroundRestrictionTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
