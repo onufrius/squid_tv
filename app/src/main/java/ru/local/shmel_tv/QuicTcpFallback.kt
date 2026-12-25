@@ -3,9 +3,6 @@ package ru.local.shmel_tv
 import java.io.ByteArrayOutputStream
 
 internal object QuicTcpFallback {
-    private const val QUIC_V1 = 0x00000001
-    private const val QUIC_V2 = 0x6b3343cf
-
     fun createSocksUdpResponse(packet: ByteArray, length: Int): ByteArray? {
         if (length !in 10..packet.size ||
             packet[0].toInt() != 0 ||
@@ -54,12 +51,8 @@ internal object QuicTcpFallback {
         if (firstByte and 0xc0 != 0xc0) return null
 
         val version = readInt(packet, offset + 1)
-        val initialType = when (version) {
-            QUIC_V1 -> 0
-            QUIC_V2 -> 1
-            else -> return null
-        }
-        if ((firstByte ushr 4 and 0x03) != initialType) return null
+        if (version == 0) return null
+        if ((firstByte and 0x40) == 0) return null
 
         val destinationIdLength = packet[offset + 5].toInt() and 0xff
         if (destinationIdLength > 20) return null
@@ -77,7 +70,8 @@ internal object QuicTcpFallback {
             write(packet, sourceIdLengthOffset + 1, sourceIdLength)
             write(destinationIdLength)
             write(packet, offset + 6, destinationIdLength)
-            write(byteArrayOf(0x0a, 0x0a, 0x0a, 0x0a))
+            write(byteArrayOf(0, 0, 0, 1))
+            write(byteArrayOf(0x6b, 0x33, 0x43, 0xcf.toByte()))
         }.toByteArray()
     }
 

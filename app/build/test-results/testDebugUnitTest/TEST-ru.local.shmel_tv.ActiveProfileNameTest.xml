@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ru.local.shmel_tv.ActiveProfileNameTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-24T23:54:44.008Z" hostname="codespaces-49cf23" time="0.159">
+<testsuite name="ru.local.shmel_tv.ActiveProfileNameTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-25T01:39:56.082Z" hostname="codespaces-49cf23" time="0.06">
   <properties/>
-  <testcase name="selectProfileUpdatesProxyAndActiveName" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.143"/>
-  <testcase name="doesNotFallBackWhenNoProfileIsSelected" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.002"/>
+  <testcase name="selectProfileUpdatesProxyAndActiveName" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.053"/>
+  <testcase name="doesNotFallBackWhenNoProfileIsSelected" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.001"/>
   <testcase name="profileSettingsIncludeAppRouting" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
-  <testcase name="explicitActiveProfileTakesPriorityOverMatchingProfiles" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.001"/>
+  <testcase name="explicitActiveProfileTakesPriorityOverMatchingProfiles" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
   <testcase name="renameActiveProfileKeepsItActiveAndUpdatesProxySettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
-  <testcase name="upsertAddsAndReplacesProfilesByNameIgnoringCase" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
-  <testcase name="updatingActiveProfileChangesBothProfileAndProxySettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.001"/>
+  <testcase name="upsertAddsAndReplacesProfilesByNameIgnoringCase" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.001"/>
+  <testcase name="updatingActiveProfileChangesBothProfileAndProxySettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
   <testcase name="returnsOnlyTheSelectedProfileSettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
-  <testcase name="renameProfileRejectsDuplicateName" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
+  <testcase name="renameProfileRejectsDuplicateName" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.002"/>
   <testcase name="infersOneUnambiguousLegacyProfileFromSavedProxySettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
-  <testcase name="singleProfileIsAutomaticallyActiveWithoutMatchingProxySettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.004"/>
-  <testcase name="doesNotInferAmbiguousLegacyProfiles" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
-  <testcase name="renameInactiveProfileKeepsCurrentActiveProfile" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.001"/>
+  <testcase name="singleProfileIsAutomaticallyActiveWithoutMatchingProxySettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
+  <testcase name="doesNotInferAmbiguousLegacyProfiles" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.001"/>
+  <testcase name="renameInactiveProfileKeepsCurrentActiveProfile" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
   <testcase name="normalizeProfilesRemovesDuplicateNamesAndKeepsLastSettings" classname="ru.local.shmel_tv.ActiveProfileNameTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>

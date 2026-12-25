@@ -24,7 +24,8 @@ class ProxyBridgeTest {
 
         assertEquals(true, response != null)
         assertEquals(
-            listOf(0x80, 0, 0, 0, 0, 3, 5, 6, 7, 4, 1, 2, 3, 4, 10, 10, 10, 10),
+            listOf(0x80, 0, 0, 0, 0, 3, 5, 6, 7, 4, 1, 2, 3, 4,
+                0, 0, 0, 1, 107, 51, 67, 207),
             response!!.drop(10).map { it.toInt() and 0xff }
         )
     }
@@ -53,7 +54,29 @@ class ProxyBridgeTest {
 
         assertEquals(true, response != null)
         assertEquals(
-            listOf(0x80, 0, 0, 0, 0, 1, 10, 2, 8, 9, 10, 10, 10, 10),
+            listOf(0x80, 0, 0, 0, 0, 1, 10, 2, 8, 9,
+                0, 0, 0, 1, 107, 51, 67, 207),
+            response!!.drop(10).map { it.toInt() and 0xff }
+        )
+    }
+
+    @Test
+    fun quicGreaseInitialGetsVersionNegotiationResponse() {
+        val initial = byteArrayOf(
+            0xc0.toByte(), 0x1a, 0x2b, 0x3c, 0x4d,
+            0x08, 1, 2, 3, 4, 5, 6, 7, 8,
+            0x04, 9, 10, 11, 12
+        )
+        val request = byteArrayOf(
+            0, 0, 0, 1, 192.toByte(), 0, 2, 1, 1, 0xbb.toByte()
+        ) + initial
+
+        val response = QuicTcpFallback.createSocksUdpResponse(request, request.size)
+
+        assertEquals(true, response != null)
+        assertEquals(
+            listOf(0x80, 0, 0, 0, 0, 4, 9, 10, 11, 12, 8, 1, 2, 3, 4, 5, 6, 7, 8,
+                0, 0, 0, 1, 107, 51, 67, 207),
             response!!.drop(10).map { it.toInt() and 0xff }
         )
     }
