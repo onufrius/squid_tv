@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="ru.local.shmel_tv"
-4    android:versionCode="220325979"
-5    android:versionName="1.0.220325979" >
+4    android:versionCode="220392680"
+5    android:versionName="1.0.220392680" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="29"
@@ -51,157 +51,153 @@
 29        </intent>
 30    </queries>
 31
-32    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-33    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-34    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+32    <permission
+32-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
+33        android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+33-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
+34        android:protectionLevel="signature" />
+34-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
 35
-36    <permission
-36-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:22:5-24:47
-37        android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-37-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:23:9-81
-38        android:protectionLevel="signature" />
-38-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:24:9-44
-39
-40    <uses-permission android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
-40-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
-40-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
-41
-42    <application
-42-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:18:5-46:19
-43        android:allowBackup="false"
-43-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:19:9-36
-44        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-44-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
-45        android:banner="@drawable/tv_banner"
-45-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:20:9-45
-46        android:debuggable="true"
-47        android:extractNativeLibs="false"
-48        android:icon="@mipmap/ic_launcher"
-48-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:21:9-43
-49        android:label="Shmel_TV"
-49-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:22:9-33
-50        android:roundIcon="@mipmap/ic_launcher"
-50-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:23:9-48
-51        android:theme="@style/Theme.SquidProxy" >
-51-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:24:9-48
-52        <activity
-52-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:25:9-33:20
-53            android:name="ru.local.shmel_tv.MainActivity"
-53-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:26:13-41
-54            android:exported="true" >
-54-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:27:13-36
-55            <intent-filter>
-55-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:28:13-32:29
-56                <action android:name="android.intent.action.MAIN" />
-56-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:13:13-65
-56-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:13:21-62
-57
-58                <category android:name="android.intent.category.LAUNCHER" />
-58-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:14:13-73
-58-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:14:23-70
-59                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
-59-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:31:17-86
-59-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:31:27-83
-60            </intent-filter>
-61        </activity>
-62
-63        <service
-63-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:34:9-45:19
-64            android:name="ru.local.shmel_tv.ProxyVpnService"
-64-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:35:13-44
-65            android:exported="true"
-65-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:36:13-36
-66            android:foregroundServiceType="specialUse"
-66-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:38:13-55
-67            android:permission="android.permission.BIND_VPN_SERVICE" >
-67-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:37:13-69
-68            <intent-filter>
-68-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:39:13-41:29
-69                <action android:name="android.net.VpnService" />
-69-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:40:17-65
-69-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:40:25-62
-70            </intent-filter>
-71
-72            <property
-72-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:42:13-44:57
-73                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-73-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:43:17-76
-74                android:value="vpn_http_proxy_tunnel" />
-74-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:44:17-54
-75        </service>
+36    <uses-permission android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+36-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:26:5-97
+36-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:26:22-94
+37
+38    <application
+38-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:18:5-46:19
+39        android:allowBackup="false"
+39-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:19:9-36
+40        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+40-->[androidx.core:core:1.15.0] /home/vscode/.gradle/caches/8.13/transforms/9360a68292d448367793192ba6aa37fc/transformed/core-1.15.0/AndroidManifest.xml:28:18-86
+41        android:banner="@drawable/tv_banner"
+41-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:20:9-45
+42        android:debuggable="true"
+43        android:extractNativeLibs="false"
+44        android:icon="@mipmap/ic_launcher"
+44-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:21:9-43
+45        android:label="Shmel_TV"
+45-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:22:9-33
+46        android:roundIcon="@mipmap/ic_launcher"
+46-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:23:9-48
+47        android:theme="@style/Theme.SquidProxy" >
+47-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:24:9-48
+48        <activity
+48-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:25:9-33:20
+49            android:name="ru.local.shmel_tv.MainActivity"
+49-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:26:13-41
+50            android:exported="true" >
+50-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:27:13-36
+51            <intent-filter>
+51-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:28:13-32:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:13:13-65
+52-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:13:21-62
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:14:13-73
+54-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:14:23-70
+55                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+55-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:31:17-86
+55-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:31:27-83
+56            </intent-filter>
+57        </activity>
+58
+59        <service
+59-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:34:9-45:19
+60            android:name="ru.local.shmel_tv.ProxyVpnService"
+60-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:35:13-44
+61            android:exported="true"
+61-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:36:13-36
+62            android:foregroundServiceType="specialUse"
+62-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:38:13-55
+63            android:permission="android.permission.BIND_VPN_SERVICE" >
+63-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:37:13-69
+64            <intent-filter>
+64-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:39:13-41:29
+65                <action android:name="android.net.VpnService" />
+65-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:40:17-65
+65-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:40:25-62
+66            </intent-filter>
+67
+68            <property
+68-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:42:13-44:57
+69                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+69-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:43:17-76
+70                android:value="vpn_http_proxy_tunnel" />
+70-->/workspaces/squid_tv/app/src/main/AndroidManifest.xml:44:17-54
+71        </service>
+72
+73        <activity
+73-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
+74            android:name="androidx.compose.ui.tooling.PreviewActivity"
+74-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
+75            android:exported="true" />
+75-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
 76
-77        <activity
-77-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
-78            android:name="androidx.compose.ui.tooling.PreviewActivity"
-78-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:24:13-71
-79            android:exported="true" />
-79-->[androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:25:13-36
-80
-81        <provider
-81-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
-82            android:name="androidx.startup.InitializationProvider"
-82-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
-83            android:authorities="ru.local.shmel_tv.androidx-startup"
-83-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
-84            android:exported="false" >
-84-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
-85            <meta-data
-85-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
-86                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-86-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
-87                android:value="androidx.startup" />
-87-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
-88            <meta-data
-88-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/vscode/.gradle/caches/8.13/transforms/e42f029998f18a1fbfcb4002d5caa735/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
-89                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-89-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/vscode/.gradle/caches/8.13/transforms/e42f029998f18a1fbfcb4002d5caa735/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
-90                android:value="androidx.startup" />
-90-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/vscode/.gradle/caches/8.13/transforms/e42f029998f18a1fbfcb4002d5caa735/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
-91            <meta-data
-91-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
-92                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
-92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
-93                android:value="androidx.startup" />
-93-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
-94        </provider>
-95
-96        <receiver
-96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
-97            android:name="androidx.profileinstaller.ProfileInstallReceiver"
-97-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
-98            android:directBootAware="false"
-98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
-99            android:enabled="true"
-99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
-100            android:exported="true"
-100-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
-101            android:permission="android.permission.DUMP" >
-101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
-102            <intent-filter>
-102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
-103                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
-103-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
-103-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
-104            </intent-filter>
-105            <intent-filter>
-105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
-106                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
-106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
-106-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
-107            </intent-filter>
-108            <intent-filter>
-108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
-109                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
-109-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
-109-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
-110            </intent-filter>
-111            <intent-filter>
-111-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
-112                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
-112-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
-112-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
-113            </intent-filter>
-114        </receiver>
-115    </application>
-116
-117</manifest>
+77        <provider
+77-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:24:9-32:20
+78            android:name="androidx.startup.InitializationProvider"
+78-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:25:13-67
+79            android:authorities="ru.local.shmel_tv.androidx-startup"
+79-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:26:13-68
+80            android:exported="false" >
+80-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:27:13-37
+81            <meta-data
+81-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:29:13-31:52
+82                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+82-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:30:17-75
+83                android:value="androidx.startup" />
+83-->[androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:31:17-49
+84            <meta-data
+84-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/vscode/.gradle/caches/8.13/transforms/e42f029998f18a1fbfcb4002d5caa735/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:29:13-31:52
+85                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+85-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/vscode/.gradle/caches/8.13/transforms/e42f029998f18a1fbfcb4002d5caa735/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:30:17-78
+86                android:value="androidx.startup" />
+86-->[androidx.lifecycle:lifecycle-process:2.8.7] /home/vscode/.gradle/caches/8.13/transforms/e42f029998f18a1fbfcb4002d5caa735/transformed/lifecycle-process-2.8.7/AndroidManifest.xml:31:17-49
+87            <meta-data
+87-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:29:13-31:52
+88                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+88-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:30:17-85
+89                android:value="androidx.startup" />
+89-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:31:17-49
+90        </provider>
+91
+92        <receiver
+92-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:34:9-52:20
+93            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+93-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:35:13-76
+94            android:directBootAware="false"
+94-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:36:13-44
+95            android:enabled="true"
+95-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:37:13-35
+96            android:exported="true"
+96-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:38:13-36
+97            android:permission="android.permission.DUMP" >
+97-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:39:13-57
+98            <intent-filter>
+98-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:40:13-42:29
+99                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:17-91
+99-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:41:25-88
+100            </intent-filter>
+101            <intent-filter>
+101-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:43:13-45:29
+102                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:17-85
+102-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:44:25-82
+103            </intent-filter>
+104            <intent-filter>
+104-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:46:13-48:29
+105                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:17-88
+105-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:47:25-85
+106            </intent-filter>
+107            <intent-filter>
+107-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:49:13-51:29
+108                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:17-95
+108-->[androidx.profileinstaller:profileinstaller:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/b320df39be1105e9731b6ae79e724ee0/transformed/profileinstaller-1.3.1/AndroidManifest.xml:50:25-92
+109            </intent-filter>
+110        </receiver>
+111    </application>
+112
+113</manifest>

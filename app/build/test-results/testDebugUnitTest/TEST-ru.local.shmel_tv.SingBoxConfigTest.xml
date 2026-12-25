@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ru.local.shmel_tv.SingBoxConfigTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-25T20:11:39.902Z" hostname="codespaces-49cf23" time="0.045">
+  <properties/>
+  <testcase name="dnsUsesSystemResolverWithoutDoHAndQuicUdpIsRejected" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.024"/>
+  <testcase name="httpsProxyUsesTlsAndConnectOutbound" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.005"/>
+  <testcase name="credentialsAreEscapedInJson" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.002"/>
+  <testcase name="invalidProxyCredentialsAreRejected" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.001"/>
+  <testcase name="httpProxyDoesNotEnableTls" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.002"/>
+  <testcase name="socksProxyIsLimitedToTcp" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.003"/>
+  <testcase name="perAppRoutingIncludesSelectedApps" classname="ru.local.shmel_tv.SingBoxConfigTest" time="0.004"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

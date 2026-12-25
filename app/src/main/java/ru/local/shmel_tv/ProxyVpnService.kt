@@ -19,6 +19,16 @@ import android.os.SystemClock
 import android.system.OsConstants
 import android.util.Log
 import androidx.core.app.NotificationCompat
+import io.nekohasekai.libbox.CommandClient
+import io.nekohasekai.libbox.CommandClientHandler
+import io.nekohasekai.libbox.CommandClientOptions
+import io.nekohasekai.libbox.CommandServer
+import io.nekohasekai.libbox.CommandServerHandler
+import io.nekohasekai.libbox.Libbox
+import io.nekohasekai.libbox.OverrideOptions
+import io.nekohasekai.libbox.SetupOptions
+import io.nekohasekai.libbox.StatusMessage
+import io.nekohasekai.libbox.SystemProxyStatus
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -43,16 +53,6 @@ import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 import java.util.UUID
 
-private const val TUNNEL_DNS_ADDRESS = "10.8.0.1"
-private const val TUNNEL_DNS_NETWORK = "198.18.0.0"
-private const val TUNNEL_DNS_NETMASK = "255.254.0.0"
-
-internal fun nativeTunnelStartSucceeded(result: Any?): Boolean = when (result) {
-    is Boolean -> result
-    is Number -> result.toInt() == 0
-    else -> false
-}
-
 data class StatusState(
     val status: String = "Отключено",
     val reason: String = ""
@@ -63,17 +63,10 @@ data class TrafficStats(
     val downloadedBytes: Long = 0
 )
 
-data class AppTrafficStats(
-    val packageName: String,
-    val uploadedBytes: Long = 0,
-    val downloadedBytes: Long = 0
-)
-
 object TunnelState {
     val status = MutableStateFlow(StatusState())
     val isRunning = MutableStateFlow(false)
     val traffic = MutableStateFlow(TrafficStats())
-    val appTraffic = MutableStateFlow<List<AppTrafficStats>>(emptyList())
     val activeProfileName = MutableStateFlow<String?>(null)
     val isAppVisible = MutableStateFlow(false)
     val stopCompleted = MutableSharedFlow<Unit>()
@@ -87,6 +80,9 @@ class ProxyVpnService : VpnService() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var pfd: ParcelFileDescriptor? = null
+    private var singBoxServer: CommandServer? = null
+    private var singBoxClient: CommandClient? = null
+    private var singBoxClientJob: Job? = null
     private var socksServer: ServerSocket? = null
     private var pool: ExecutorService? = null
     private val activeSocksClients = ConcurrentHashMap.newKeySet<Socket>()
@@ -211,150 +207,47 @@ class ProxyVpnService : VpnService() {
             TunnelState.status.value = StatusState("Проверка...", "")
         }
 
-        val builder = Builder()
-            .setSession("Shmel_TV")
-            .setMtu(1500)
-            .addAddress("10.8.0.2", 32)
-            .addRoute("0.0.0.0", 0)
-            .addDnsServer(TUNNEL_DNS_ADDRESS)
-            .allowFamily(OsConstants.AF_INET)
-        try {
-            if (settings.perAppRoutingEnabled) {
-                val selectedApps = settings.tunneledApps.filter { it != packageName }
-                if (selectedApps.isEmpty()) {
-                    stopTunnelAfterFailure(
-                        ProxyHealthCheckResult(
-                            "Ошибка настроек приложений",
-                            "Выберите хотя бы одно приложение для туннелирования"
-                        )
-                    )
-                    return
-                }
-                selectedApps.forEach { builder.addAllowedApplication(it) }
-            } else {
-                // The app's proxy connections must use the underlying network, not feed back into its VPN.
-                builder.addDisallowedApplication(packageName)
+        val basePath = File(filesDir, "sing-box").apply { mkdirs() }
+        val workingPath = File(basePath, "work").apply { mkdirs() }
+        val tempPath = File(cacheDir, "sing-box").apply { mkdirs() }
+        Libbox.setup(
+            SetupOptions().apply {
+                setBasePath(basePath.absolutePath)
+                setWorkingPath(workingPath.absolutePath)
+                setTempPath(tempPath.absolutePath)
+                setFixAndroidStack(true)
+                setLogMaxLines(300)
+                setCrashReportSource("shmel_tv")
+                setAppVersion(BuildConfig.VERSION_CODE.toString())
+                setAppMarketingVersion(BuildConfig.VERSION_NAME)
+                setOomKillerDisabled(true)
+                setPlatformMetadata("{}")
             }
-        } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
-            stopTunnelAfterFailure(
-                ProxyHealthCheckResult(
-                    "Ошибка настроек приложений",
-                    "Одно из выбранных приложений больше не установлено"
-                )
-            )
-            return
-        }
-
-        val established = try {
-            builder.establish()
-        } catch (_: Exception) {
-            stopTunnelAfterFailure(
-                ProxyHealthCheckResult("Нет связи с прокси", "Не удалось запустить VPN")
-            )
-            return
-        }
-        if (established == null) {
-            stopTunnelAfterFailure(
-                ProxyHealthCheckResult("Нет связи с прокси", "Не удалось создать VPN-интерфейс")
-            )
-            return
+        )
+        val server = Libbox.newCommandServer(createSingBoxServerHandler(), SingBoxPlatform(this) {
+            pfd?.close()
+            pfd = it
+        })
+        singBoxServer = server
+        server.start()
+        server.startOrReloadService(SingBoxConfig.create(settings), OverrideOptions())
+        if (pfd == null) {
+            throw IOException("sing-box не создал Android VPN-интерфейс")
         }
         val coroutineContext = currentCoroutineContext()
         if (!coroutineContext.isActive || stopRequested) {
-            established.close()
-            return
-        }
-        pfd = established
-        if (stopRequested) {
             stopTunnel()
             return
         }
 
-        socksServer = try {
-            ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))
-        } catch (_: Exception) {
-            stopTunnelAfterFailure(
-                ProxyHealthCheckResult(
-                    "Нет связи с прокси",
-                    "Не удалось запустить локальный мост"
-                )
-            )
-            null
-        }
-        if (stopRequested) {
-            stopTunnel()
-            return
-        }
-        val server = socksServer ?: return
-        pool = ThreadPoolExecutor(
-            0,
-            64,
-            60L,
-            TimeUnit.SECONDS,
-            SynchronousQueue()
-        )
-        val clientPool = pool!!
-        val socksUsername = UUID.randomUUID().toString().replace("-", "")
-        val socksPassword = UUID.randomUUID().toString().replace("-", "")
-        localSocksUsername = socksUsername
-        localSocksPassword = socksPassword
-
-        val config = File(cacheDir, "hev-socks5-tunnel.yaml")
-        config.writeText(
-            "tunnel:\n" +
-                "  mtu: 1500\n" +
-                "  ipv4: 10.8.0.2\n" +
-                "socks5:\n" +
-                "  address: 127.0.0.1\n" +
-                "  port: ${server.localPort}\n" +
-                "  username: $socksUsername\n" +
-                "  password: $socksPassword\n" +
-                "  udp: udp\n" +
-                "mapdns:\n" +
-                "  address: $TUNNEL_DNS_ADDRESS\n" +
-                "  port: 53\n" +
-                "  network: $TUNNEL_DNS_NETWORK\n" +
-                "  netmask: $TUNNEL_DNS_NETMASK\n" +
-                "  cache-size: 10000\n" +
-                "",
-            Charsets.UTF_8
-        )
-
-        if (stopRequested) {
-            stopTunnel()
-            return
-        }
-        if (!startNativeTunnel(config.absolutePath, established.fd)) {
-            return
-        }
         TunnelState.isRunning.value = true
-        currentCoroutineContext().ensureActive()
+        coroutineContext.ensureActive()
         if (stopRequested || !TunnelState.isRunning.value) {
             stopTunnel()
             return
         }
 
-        clientPool.execute {
-            while (!server.isClosed) {
-                try {
-                    val client = server.accept()
-                    activeSocksClients.add(client)
-                    try {
-                        clientPool.execute { handleSocksClient(client) }
-                    } catch (_: RejectedExecutionException) {
-                        activeSocksClients.remove(client)
-                        try {
-                            client.close()
-                        } catch (_: Exception) {
-                        }
-                    }
-                } catch (_: Exception) {
-                    break
-                }
-            }
-        }
-
-        if (!TunnelState.isRunning.value) return
+        startSingBoxStatsClient()
         registerNetworkCallback()
         runHealthCheck()
         healthJob = scope.launch {
@@ -426,26 +319,127 @@ class ProxyVpnService : VpnService() {
         reconnectJob?.cancel()
         reconnectJob = null
         reconnectStartedAtMs = 0L
-        pool?.shutdownNow()
-        pool = null
-        activeSocksClients.toList().forEach { client ->
+        singBoxClientJob?.cancel()
+        singBoxClientJob = null
+        singBoxClient?.let { client ->
             try {
-                client.close()
-            } catch (_: Exception) {
+                client.disconnect()
+            } catch (exception: Exception) {
+                Log.w("ProxyVpnService", "Failed to disconnect sing-box status client", exception)
             }
         }
-        activeSocksClients.clear()
-        socksServer?.close()
-        socksServer = null
-        stopNativeTunnel()
-        localSocksUsername = null
-        localSocksPassword = null
-        // The native tunnel borrows this descriptor and leaves closing it to the caller.
+        singBoxClient = null
+        singBoxServer?.let { server ->
+            try {
+                server.closeService()
+            } catch (exception: Exception) {
+                Log.w("ProxyVpnService", "Failed to close sing-box service", exception)
+            }
+            server.close()
+        }
+        singBoxServer = null
         pfd?.close()
         pfd = null
         if (updateState) {
             TunnelState.status.value = StatusState("Отключено", "")
             TunnelState.isRunning.value = false
+        }
+    }
+
+    private fun createSingBoxServerHandler(): CommandServerHandler =
+        object : CommandServerHandler {
+            override fun serviceStop() {
+                requestStop()
+            }
+
+            override fun serviceReload() {
+                singBoxServer?.startOrReloadService(
+                    SingBoxConfig.create(settings),
+                    OverrideOptions()
+                )
+            }
+
+            override fun getSystemProxyStatus(): SystemProxyStatus =
+                SystemProxyStatus().apply {
+                    setAvailable(false)
+                    setEnabled(false)
+                }
+
+            override fun setSystemProxyEnabled(enabled: Boolean) = Unit
+
+            override fun triggerNativeCrash() = Unit
+
+            override fun writeDebugMessage(message: String) {
+                Log.d("ProxyVpnService", message)
+            }
+
+            override fun connectSSHAgent(): Int = -1
+        }
+
+    private fun startSingBoxStatsClient() {
+        val options = CommandClientOptions().apply {
+            setStatusInterval(1_000_000_000L)
+            addCommand(Libbox.CommandLog)
+            addCommand(Libbox.CommandStatus)
+        }
+        val client = Libbox.newCommandClient(
+            object : CommandClientHandler {
+                override fun connected() = Unit
+
+                override fun disconnected(message: String) {
+                    if (!stopRequested) {
+                        Log.w("ProxyVpnService", "sing-box status connection closed: $message")
+                    }
+                }
+
+                override fun setDefaultLogLevel(level: Int) = Unit
+
+                override fun clearLogs() = Unit
+
+                override fun writeLogs(messageList: io.nekohasekai.libbox.LogIterator) {
+                    while (messageList.hasNext()) {
+                        val entry = messageList.next()
+                        if (entry.getLevel() <= 2) {
+                            reportProxyTrafficError(entry.getMessage())
+                        }
+                    }
+                }
+
+                override fun writeStatus(message: StatusMessage) {
+                    uploadedBytes.set(message.getUplinkTotal())
+                    downloadedBytes.set(message.getDownlinkTotal())
+                }
+
+                override fun writeGroups(
+                    message: io.nekohasekai.libbox.OutboundGroupIterator
+                ) = Unit
+
+                override fun writeOutbounds(
+                    message: io.nekohasekai.libbox.OutboundGroupItemIterator
+                ) = Unit
+
+                override fun initializeClashMode(
+                    modeList: io.nekohasekai.libbox.StringIterator,
+                    currentMode: String
+                ) = Unit
+
+                override fun updateClashMode(newMode: String) = Unit
+
+                override fun writeConnectionEvents(
+                    events: io.nekohasekai.libbox.ConnectionEvents
+                ) = Unit
+            },
+            options
+        )
+        singBoxClient = client
+        singBoxClientJob = scope.launch {
+            try {
+                client.connect()
+            } catch (exception: Exception) {
+                if (!stopRequested) {
+                    Log.w("ProxyVpnService", "Failed to connect to sing-box statistics", exception)
+                }
+            }
         }
     }
 
@@ -1034,60 +1028,4 @@ class ProxyVpnService : VpnService() {
         return read
     }
 
-    private fun startNativeTunnel(configPath: String, fd: Int): Boolean {
-        try {
-            val type = Class.forName("hev.htproxy.TProxyService")
-            val method = type.methods.firstOrNull {
-                it.name == "TProxyStartService" &&
-                    it.parameterTypes.size == 2 &&
-                    it.parameterTypes[0] == String::class.java &&
-                    it.parameterTypes[1] == Int::class.javaPrimitiveType
-            }
-            if (method == null) {
-                stopTunnelAfterFailure(
-                    ProxyHealthCheckResult("Нет связи с прокси", "hev-socks5-tunnel.aar не найден")
-                )
-                return false
-            } else {
-                val started = method.invoke(null, configPath, fd)
-                if (!nativeTunnelStartSucceeded(started)) {
-                    stopTunnelAfterFailure(
-                        ProxyHealthCheckResult("Нет связи с прокси", "Не удалось запустить туннель")
-                    )
-                    return false
-                }
-            }
-        } catch (exception: Throwable) {
-            val cause = (exception as? java.lang.reflect.InvocationTargetException)?.targetException
-                ?: exception
-            Log.e("ProxyVpnService", "Native tunnel failed to start", cause)
-            val detail = cause.localizedMessage
-                ?.takeIf(String::isNotBlank)
-                ?: cause.javaClass.simpleName
-            stopTunnelAfterFailure(
-                ProxyHealthCheckResult(
-                    "Нет связи с прокси",
-                    "Не удалось запустить туннель: $detail"
-                )
-            )
-            return false
-        }
-        return true
-    }
-
-    private fun stopNativeTunnel() {
-        try {
-            val type = Class.forName("hev.htproxy.TProxyService")
-            val method = type.methods.firstOrNull {
-                it.name == "TProxyStopService" && it.parameterTypes.isEmpty()
-            }
-            if (method == null) {
-                Log.e("ProxyVpnService", "Native tunnel stop method not found")
-                return
-            }
-            method.invoke(null)
-        } catch (exception: Exception) {
-            Log.e("ProxyVpnService", "Failed to stop native tunnel", exception)
-        }
-    }
 }

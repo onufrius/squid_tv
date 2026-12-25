@@ -4,7 +4,7 @@ Android VPN-клиент для маршрутизации трафика чер
 
 [История изменений](./CHANGELOG.md)
 
-Последняя собранная версия: `1.0.220325979`
+Последняя собранная версия: `1.0.220392680`
 
 При успешной Gradle-сборке номер версии приложения меняется и эта строка автоматически обновляется.
 
@@ -12,9 +12,9 @@ Android VPN-клиент для маршрутизации трафика чер
 
 При пустых полях логина и пароля подключение выполняется без авторизации. При потере связи VPN остаётся включённым и повторно проверяет прокси при смене сети и каждые 30 секунд.
 
-В режиме HTTP/HTTPS запросы к портам 80 и 443 идут через выбранный прокси; SOCKS5 поддерживает TCP CONNECT на любом порту. Локальный мост отвечает на QUIC Initial к UDP/443 сообщением Version Negotiation без поддерживаемой версии, побуждая приложения перейти на TCP через прокси. Другой UDP-трафик не передаётся. UDP ASSOCIATE и TLS-обёртка до SOCKS5-сервера не поддерживаются; SOCKS5-авторизация без TLS не шифрует учётные данные при передаче.
+VPN-движок — sing-box 1.14.10. HTTP-прокси передаёт HTTP и HTTPS через CONNECT; для профиля HTTPS соединение до самого прокси дополнительно защищено TLS. SOCKS5 передаёт TCP-соединения. UDP/443 отклоняется, чтобы приложения могли перейти с QUIC на TCP; другой UDP-трафик не передаётся. UDP ASSOCIATE и TLS-обёртка до SOCKS5-сервера не поддерживаются, поэтому учётные данные SOCKS5 без TLS не шифруются при передаче. DNS использует локальный системный резолвер устройства; DoH не включён.
 
-Главный экран показывает локальный IP, публичный IP напрямую и через подключённый прокси; для публичного адреса используется `api.ipify.org`. Проверка настроек проверяет TCP CONNECT к `www.youtube.com:443` и отдельное TCP-соединение к адресу проверки, но не подтверждает работу приложений или UDP/QUIC. Списки исключений `NO_PROXY`, DNS-over-HTTPS, плитка Quick Settings и импорт/экспорт конфигурации в этой сборке не включены. Обычные DNS-запросы приложений направляются на встроенный `mapdns` обработчик внутри VPN-туннеля.
+Главный экран показывает локальный IP, публичный IP напрямую и через подключённый прокси; для публичного адреса используется `api.ipify.org`. Проверка настроек проверяет TCP CONNECT к `www.youtube.com:443` и отдельное TCP-соединение к адресу проверки, но не подтверждает работу приложений или UDP/QUIC. Списки исключений `NO_PROXY`, плитка Quick Settings и импорт/экспорт конфигурации в этой сборке не включены.
 
 Экран ТВ-приложения добавлен в манифест, но интерфейс и управление пультом следует проверить на целевой приставке. VPN можно остановить из системного уведомления. При первом запуске Android запросит разрешение на создание VPN.
 
@@ -38,6 +38,19 @@ export PATH="$JAVA_HOME/bin:$PATH"
 sdk.dir=/opt/android-sdk
 ```
 
-`app/libs/hev-socks5-tunnel.aar` содержит локальную сборку `heiher/hev-socks5-tunnel` (upstream commit `74a76b9eca60f34b72f333f8664d353a0c9adf20`) для ABI `armeabi-v7a`, `arm64-v8a` и `x86_64`, собранную с Android API 29. Лицензии библиотеки и её подмодулей вложены в AAR в `assets/third_party_licenses/`.
+`app/libs/libbox.aar` содержит sing-box 1.14.10 (upstream commit `b6687472371b340a3eb800beeba34d899c5df659`) для ABI `armeabi-v7a`, `arm64-v8a` и `x86_64`. Код распространяется на условиях GPL-3.0-or-later; лицензия приложения находится в [LICENSE](./LICENSE), дополнительное уведомление upstream — в [app/libs/LICENSES/sing-box.txt](./app/libs/LICENSES/sing-box.txt). Исходный код соответствующей версии доступен в [репозитории sing-box](https://github.com/SagerNet/sing-box/tree/b6687472371b340a3eb800beeba34d899c5df659).
 
-Для старта native-моста используется фактический upstream JNI API, который возвращает `boolean`. Полноценное соединение с Squid всё равно требует корректных серверных настроек и проверки на устройстве.
+Для пересборки AAR требуются Go 1.26.12, JDK 17, Android SDK и NDK, а также `github.com/sagernet/gomobile` v0.1.12. Из корня checkout sing-box на указанном commit выполните:
+
+```bash
+go install github.com/sagernet/gomobile/cmd/gomobile@v0.1.12
+go install github.com/sagernet/gomobile/cmd/gobind@v0.1.12
+gomobile init
+gomobile bind -o /path/to/squid_tv/app/libs/libbox.aar \
+  -target android/arm,android/arm64,android/amd64 \
+  -androidapi 24 -javapkg=io.nekohasekai -libname=box \
+  -trimpath -buildvcs=false \
+  -ldflags='-X github.com/sagernet/sing-box/constant.Version=1.14.10 -X runtime.godebugDefault=multipathtcp=0,tlssha1=1 -checklinkname=0 -s -w -buildid=' \
+  -tags=badlinkname,tfogo_checklinkname0,http2legacy \
+  ./experimental/libbox
+```

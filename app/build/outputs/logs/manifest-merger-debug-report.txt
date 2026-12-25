@@ -4,7 +4,7 @@ ADDED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12
-MERGED from [hev-socks5-tunnel.aar] /home/vscode/.gradle/caches/8.13/transforms/bff367a392c0fecb235aa5427228ab19/transformed/hev-socks5-tunnel/AndroidManifest.xml:1:1-118
+MERGED from [libbox.aar] /home/vscode/.gradle/caches/8.13/transforms/7a905bd57fedcc5c95fc636bceb243df/transformed/libbox/AndroidManifest.xml:1:1-2:50
 MERGED from [androidx.compose.material3:material3-android:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/f233a11d5aaef9fd58ca1d51fe381e9e/transformed/material3-release/AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.compose.material:material-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/ae36f04e5b235d45dacda3ad2c30e986/transformed/material-release/AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.compose.animation:animation-core-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/4229d25ceae19eef8f08507764de1bc8/transformed/animation-core-release/AndroidManifest.xml:2:1-7:12
@@ -109,8 +109,6 @@ ADDED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:14:13-73
 application
 ADDED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:18:5-46:19
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:18:5-46:19
-MERGED from [hev-socks5-tunnel.aar] /home/vscode/.gradle/caches/8.13/transforms/bff367a392c0fecb235aa5427228ab19/transformed/hev-socks5-tunnel/AndroidManifest.xml:1:92-107
-MERGED from [hev-socks5-tunnel.aar] /home/vscode/.gradle/caches/8.13/transforms/bff367a392c0fecb235aa5427228ab19/transformed/hev-socks5-tunnel/AndroidManifest.xml:1:92-107
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:22:5-26:19
 MERGED from [androidx.emoji2:emoji2:1.3.0] /home/vscode/.gradle/caches/8.13/transforms/1b80cf491df674c0f3906b16b27e0fe2/transformed/emoji2-1.3.0/AndroidManifest.xml:23:5-33:19
@@ -179,6 +177,8 @@ uses-sdk
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml
 INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml
+MERGED from [libbox.aar] /home/vscode/.gradle/caches/8.13/transforms/7a905bd57fedcc5c95fc636bceb243df/transformed/libbox/AndroidManifest.xml:2:1-39
+MERGED from [libbox.aar] /home/vscode/.gradle/caches/8.13/transforms/7a905bd57fedcc5c95fc636bceb243df/transformed/libbox/AndroidManifest.xml:2:1-39
 MERGED from [androidx.compose.material3:material3-android:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/f233a11d5aaef9fd58ca1d51fe381e9e/transformed/material3-release/AndroidManifest.xml:20:5-44
 MERGED from [androidx.compose.material3:material3-android:1.3.1] /home/vscode/.gradle/caches/8.13/transforms/f233a11d5aaef9fd58ca1d51fe381e9e/transformed/material3-release/AndroidManifest.xml:20:5-44
 MERGED from [androidx.compose.material:material-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/ae36f04e5b235d45dacda3ad2c30e986/transformed/material-release/AndroidManifest.xml:5:5-44
@@ -281,12 +281,6 @@ MERGED from [org.conscrypt:conscrypt-android:2.10.0] /home/vscode/.gradle/caches
 		INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml
 	android:minSdkVersion
 		INJECTED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml
-uses-permission#android.permission.WRITE_EXTERNAL_STORAGE
-IMPLIED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12 reason: hev.htproxy has a targetSdkVersion < 4
-uses-permission#android.permission.READ_PHONE_STATE
-IMPLIED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12 reason: hev.htproxy has a targetSdkVersion < 4
-uses-permission#android.permission.READ_EXTERNAL_STORAGE
-IMPLIED from /workspaces/squid_tv/app/src/main/AndroidManifest.xml:2:1-47:12 reason: hev.htproxy requested WRITE_EXTERNAL_STORAGE
 activity#androidx.compose.ui.tooling.PreviewActivity
 ADDED from [androidx.compose.ui:ui-tooling-android:1.7.5] /home/vscode/.gradle/caches/8.13/transforms/6597554c53b2b1a47324caa41d6d07a0/transformed/ui-tooling-release/AndroidManifest.xml:23:9-25:39
 	android:exported

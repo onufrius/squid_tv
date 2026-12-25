@@ -104,5 +104,5 @@ dependencies {
     implementation(libs.conscrypt.android)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
-    implementation(fileTree("libs") { include("*.aar") })
+    implementation(files("libs/libbox.aar"))
 }

@@ -82,18 +82,6 @@ class ProxyBridgeTest {
     }
 
     @Test
-    fun nativeTunnelAcceptsBooleanSuccess() {
-        assertEquals(true, nativeTunnelStartSucceeded(true))
-        assertEquals(false, nativeTunnelStartSucceeded(false))
-    }
-
-    @Test
-    fun nativeTunnelAcceptsLegacyNumericSuccess() {
-        assertEquals(true, nativeTunnelStartSucceeded(0))
-        assertEquals(false, nativeTunnelStartSucceeded(1))
-    }
-
-    @Test
     fun healthCheckAcceptsSuccessfulConnectResponse() {
         val result = healthCheckWithResponse(
             "HTTP/1.1 200 Connection established\r\nContent-Length: 0\r\n\r\n"

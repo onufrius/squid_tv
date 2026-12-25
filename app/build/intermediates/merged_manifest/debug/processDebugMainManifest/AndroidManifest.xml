@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="ru.local.shmel_tv"
-    android:versionCode="220325979"
-    android:versionName="1.0.220325979" >
+    android:versionCode="220392680"
+    android:versionName="1.0.220392680" >
 
     <uses-sdk
         android:minSdkVersion="29"
@@ -28,10 +28,6 @@
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
     </queries>
-
-    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
     <permission
         android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
