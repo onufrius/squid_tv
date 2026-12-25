@@ -4,7 +4,7 @@ Android VPN-клиент для маршрутизации трафика чер
 
 [История изменений](./CHANGELOG.md)
 
-Последняя собранная версия: `1.0.220392680`
+Последняя собранная версия: `1.0.220397630`
 
 При успешной Gradle-сборке номер версии приложения меняется и эта строка автоматически обновляется.
 
@@ -20,7 +20,7 @@ VPN-движок — sing-box 1.14.10. HTTP-прокси передаёт HTTP �
 
 ## Сборка
 
-Требуется JDK 17 и Android SDK Platform 36. APK включает native ABI `armeabi-v7a`, `arm64-v8a` и `x86_64`.
+Требуется JDK 17 и Android SDK Platform 36. APK собирается только для ABI `armeabi-v7a`, соответствующей 32-разрядной ОС целевой приставки Qupi Start Plus.
 
 ```bash
 export JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64
@@ -38,7 +38,7 @@ export PATH="$JAVA_HOME/bin:$PATH"
 sdk.dir=/opt/android-sdk
 ```
 
-`app/libs/libbox.aar` содержит sing-box 1.14.10 (upstream commit `b6687472371b340a3eb800beeba34d899c5df659`) для ABI `armeabi-v7a`, `arm64-v8a` и `x86_64`. Код распространяется на условиях GPL-3.0-or-later; лицензия приложения находится в [LICENSE](./LICENSE), дополнительное уведомление upstream — в [app/libs/LICENSES/sing-box.txt](./app/libs/LICENSES/sing-box.txt). Исходный код соответствующей версии доступен в [репозитории sing-box](https://github.com/SagerNet/sing-box/tree/b6687472371b340a3eb800beeba34d899c5df659).
+`app/libs/libbox.aar` содержит sing-box 1.14.10 (upstream commit `b6687472371b340a3eb800beeba34d899c5df659`) для ABI `armeabi-v7a`, `arm64-v8a` и `x86_64`; в APK попадает только `armeabi-v7a`. Код распространяется на условиях GPL-3.0-or-later; лицензия приложения находится в [LICENSE](./LICENSE), дополнительное уведомление upstream — в [app/libs/LICENSES/sing-box.txt](./app/libs/LICENSES/sing-box.txt). Исходный код соответствующей версии доступен в [репозитории sing-box](https://github.com/SagerNet/sing-box/tree/b6687472371b340a3eb800beeba34d899c5df659).
 
 Для пересборки AAR требуются Go 1.26.12, JDK 17, Android SDK и NDK, а также `github.com/sagernet/gomobile` v0.1.12. Из корня checkout sing-box на указанном commit выполните:
 
