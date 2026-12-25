@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "ru.local.squidproxy.app-mergeDebugResources-47:/values-v30/values-v30.xml",
+            "outputFile": "ru.local.shmel_tv.app-mergeDebugResources-47:/values-v30/values-v30.xml",
             "map": [
                 {
-                    "source": "/home/vscode/.gradle/caches/8.13/transforms/7a80f4b94860425021c51e7ce01cdcbd/transformed/material3-release/res/values-v30/values-v30.xml",
+                    "source": "/home/vscode/.gradle/caches/8.13/transforms/f233a11d5aaef9fd58ca1d51fe381e9e/transformed/material3-release/res/values-v30/values-v30.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

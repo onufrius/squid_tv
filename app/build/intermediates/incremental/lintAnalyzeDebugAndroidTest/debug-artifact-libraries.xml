@@ -1,10 +1,10 @@
 <libraries>
   <library
-      name="__local_aars__:/workspaces/squid/app/libs/hev-socks5-tunnel.aar:unspecified@jar"
-      jars="/home/vscode/.gradle/caches/8.13/transforms/f6c043057d91e6a0a4207e6819ec8423/transformed/hev-socks5-tunnel/jars/classes.jar"
-      resolved="__local_aars__:/workspaces/squid/app/libs/hev-socks5-tunnel.aar:unspecified"
+      name="__local_aars__:/workspaces/squid_tv/app/libs/hev-socks5-tunnel.aar:unspecified@jar"
+      jars="/home/vscode/.gradle/caches/8.13/transforms/4e93d72d0fdf213d2c9d6b2eb82b30ff/transformed/hev-socks5-tunnel/jars/classes.jar"
+      resolved="__local_aars__:/workspaces/squid_tv/app/libs/hev-socks5-tunnel.aar:unspecified"
       provided="true"
-      folder="/home/vscode/.gradle/caches/8.13/transforms/f6c043057d91e6a0a4207e6819ec8423/transformed/hev-socks5-tunnel"
+      folder="/home/vscode/.gradle/caches/8.13/transforms/4e93d72d0fdf213d2c9d6b2eb82b30ff/transformed/hev-socks5-tunnel"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"

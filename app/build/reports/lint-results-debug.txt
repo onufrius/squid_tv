@@ -1,7 +1,7 @@
-/workspaces/squid/gradle/wrapper/gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.9 [AndroidGradlePluginVersion]
+/workspaces/squid_tv/gradle/wrapper/gradle-wrapper.properties:3: Warning: A newer version of Gradle than 8.13 is available: 8.14.9 [AndroidGradlePluginVersion]
 distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip
                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.13.2 is available: 9.5.3 [AndroidGradlePluginVersion]
+/workspaces/squid_tv/gradle/libs.versions.toml:2: Warning: A newer version of com.android.application than 8.13.2 is available: 9.5.3 [AndroidGradlePluginVersion]
 agp = "8.13.2"
       ~~~~~~~~
 
@@ -12,22 +12,22 @@ agp = "8.13.2"
    with an older version. However, you may simply not be aware that a more
    recent version is available, and that is what this lint check helps find.
 
-/workspaces/squid/gradle/libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.20.0 [GradleDependency]
+/workspaces/squid_tv/gradle/libs.versions.toml:4: Warning: A newer version of androidx.core:core-ktx than 1.15.0 is available: 1.20.0 [GradleDependency]
 coreKtx = "1.15.0"
           ~~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
+/workspaces/squid_tv/gradle/libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-compose than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
+/workspaces/squid_tv/gradle/libs.versions.toml:5: Warning: A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.7 is available: 2.11.1 [GradleDependency]
 lifecycle = "2.8.7"
             ~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
+/workspaces/squid_tv/gradle/libs.versions.toml:6: Warning: A newer version of androidx.activity:activity-compose than 1.9.3 is available: 1.13.1 [GradleDependency]
 activityCompose = "1.9.3"
                   ~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:7: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
+/workspaces/squid_tv/gradle/libs.versions.toml:7: Warning: A newer version of androidx.datastore:datastore-preferences than 1.1.1 is available: 1.3.0 [GradleDependency]
 datastore = "1.1.1"
             ~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:8: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
+/workspaces/squid_tv/gradle/libs.versions.toml:8: Warning: A newer version of androidx.compose:compose-bom than 2024.10.01 is available: 2026.12.00 [GradleDependency]
 composeBom = "2024.10.01"
              ~~~~~~~~~~~~
 
@@ -38,10 +38,10 @@ composeBom = "2024.10.01"
    However, you may simply not be aware that a more recent version is
    available, and that is what this lint check helps find.
 
-/workspaces/squid/gradle/libs.versions.toml:3: Warning: A newer version of org.jetbrains.kotlin.android than 2.0.21 is available: 2.5.0 [NewerVersionAvailable]
+/workspaces/squid_tv/gradle/libs.versions.toml:3: Warning: A newer version of org.jetbrains.kotlin.android than 2.0.21 is available: 2.5.0 [NewerVersionAvailable]
 kotlin = "2.0.21"
          ~~~~~~~~
-/workspaces/squid/gradle/libs.versions.toml:3: Warning: A newer version of org.jetbrains.kotlin.plugin.compose than 2.0.21 is available: 2.5.0 [NewerVersionAvailable]
+/workspaces/squid_tv/gradle/libs.versions.toml:3: Warning: A newer version of org.jetbrains.kotlin.plugin.compose than 2.0.21 is available: 2.5.0 [NewerVersionAvailable]
 kotlin = "2.0.21"
          ~~~~~~~~
 
@@ -53,4 +53,54 @@ kotlin = "2.0.21"
    MavenCentral dependency, and connects to the library every time, which
    makes it more flexible but also much slower.
 
-0 errors, 10 warnings
+/workspaces/squid_tv/app/src/main/AndroidManifest.xml:19: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
+        android:allowBackup="false"
+                             ~~~~~
+
+   Explanation for issues of type "DataExtractionRules":
+   Before Android 12, the attributes android:allowBackup and
+   android:fullBackupContent were used to configure all forms of backup,
+   including cloud backups, device-to-device transfers and adb backup.
+
+   In Android 12 and higher, these attributes have been deprecated and will
+   only apply to cloud backups. You should instead use the attribute
+   android:dataExtractionRules, specifying an @xml resource that configures
+   which files to back up, for cloud backups and for device-to-device
+   transfers, separately. If your minSdkVersion supports older versions,
+   you'll still want to specify an android:fullBackupContent resource if the
+   default behavior is not right for your app.
+
+   https://developer.android.com/about/versions/12/backup-restore#xml-changes
+   https://goo.gle/DataExtractionRules
+
+/workspaces/squid_tv/app/src/main/java/ru/local/shmel_tv/MainActivity.kt:28: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
+    private val settingsInitialTab = mutableStateOf(0)
+                                     ~~~~~~~~~~~~~~
+
+   Explanation for issues of type "AutoboxingStateCreation":
+   Calling mutableStateOf<T>() when T is either backed by a primitive type on
+   the JVM or is a value class results in a state implementation that requires
+   all state values to be boxed. This usually causes an additional allocation
+   for each state write, and adds some additional work to auto-unbox values
+   when reading the value of the state. Instead, prefer to use a specialized
+   primitive state implementation for Int, Long, Float, and Double when the
+   state does not need to track null values and does not override the default
+   SnapshotMutationPolicy. See mutableIntStateOf(), mutableLongStateOf(),
+   mutableFloatStateOf(), and mutableDoubleStateOf() for more information.
+
+   Vendor: Jetpack Compose
+   Identifier: androidx.compose.runtime
+   Feedback: https://issuetracker.google.com/issues/new?component=612128
+
+/workspaces/squid_tv/app/src/main/res/drawable/app_background.png: Warning: Found bitmap drawable res/drawable/app_background.png in densityless folder [IconLocation]
+
+   Explanation for issues of type "IconLocation":
+   The res/drawable folder is intended for density-independent graphics such
+   as shapes defined in XML. For bitmaps, move it to drawable-mdpi and
+   consider providing higher and lower resolution versions in drawable-ldpi,
+   drawable-hdpi and drawable-xhdpi. If the icon really is density independent
+   (for example a solid color) you can place it in drawable-nodpi.
+
+   https://developer.android.com/guide/practices/screens_support.html
+
+0 errors, 12 warnings, 1 hint

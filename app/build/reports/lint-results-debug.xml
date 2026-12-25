@@ -12,7 +12,7 @@
         errorLine1="distributionUrl=https\://services.gradle.org/distributions/gradle-8.13-bin.zip"
         errorLine2="                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/wrapper/gradle-wrapper.properties"
+            file="/workspaces/squid_tv/gradle/wrapper/gradle-wrapper.properties"
             line="3"
             column="17"/>
     </issue>
@@ -28,7 +28,7 @@
         errorLine1="agp = &quot;8.13.2&quot;"
         errorLine2="      ~~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="2"
             column="7"/>
     </issue>
@@ -44,7 +44,7 @@
         errorLine1="coreKtx = &quot;1.15.0&quot;"
         errorLine2="          ~~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="4"
             column="11"/>
     </issue>
@@ -60,7 +60,7 @@
         errorLine1="lifecycle = &quot;2.8.7&quot;"
         errorLine2="            ~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="5"
             column="13"/>
     </issue>
@@ -76,7 +76,7 @@
         errorLine1="lifecycle = &quot;2.8.7&quot;"
         errorLine2="            ~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="5"
             column="13"/>
     </issue>
@@ -92,7 +92,7 @@
         errorLine1="activityCompose = &quot;1.9.3&quot;"
         errorLine2="                  ~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="6"
             column="19"/>
     </issue>
@@ -108,7 +108,7 @@
         errorLine1="datastore = &quot;1.1.1&quot;"
         errorLine2="            ~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="7"
             column="13"/>
     </issue>
@@ -124,7 +124,7 @@
         errorLine1="composeBom = &quot;2024.10.01&quot;"
         errorLine2="             ~~~~~~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="8"
             column="14"/>
     </issue>
@@ -140,7 +140,7 @@
         errorLine1="kotlin = &quot;2.0.21&quot;"
         errorLine2="         ~~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="3"
             column="10"/>
     </issue>
@@ -156,9 +156,57 @@
         errorLine1="kotlin = &quot;2.0.21&quot;"
         errorLine2="         ~~~~~~~~">
         <location
-            file="/workspaces/squid/gradle/libs.versions.toml"
+            file="/workspaces/squid_tv/gradle/libs.versions.toml"
             line="3"
             column="10"/>
+    </issue>
+
+    <issue
+        id="DataExtractionRules"
+        severity="Warning"
+        message="The attribute `android:allowBackup` is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute `android:dataExtractionRules` specifying an `@xml` resource which configures cloud backups and device transfers on Android 12 and higher."
+        category="Security"
+        priority="3"
+        summary="Missing data extraction rules"
+        explanation="Before Android 12, the attributes `android:allowBackup` and `android:fullBackupContent` were used to configure all forms of backup, including cloud backups, device-to-device transfers and adb backup.&#xA;&#xA;In Android 12 and higher, these attributes have been deprecated and will only apply to cloud backups. You should instead use the attribute `android:dataExtractionRules`, specifying an `@xml` resource that configures which files to back up, for cloud backups and for device-to-device transfers, separately. If your `minSdkVersion` supports older versions, you&apos;ll still want to specify an `android:fullBackupContent` resource if the default behavior is not right for your app."
+        url="https://developer.android.com/about/versions/12/backup-restore#xml-changes"
+        urls="https://developer.android.com/about/versions/12/backup-restore#xml-changes,https://goo.gle/DataExtractionRules"
+        errorLine1="        android:allowBackup=&quot;false&quot;"
+        errorLine2="                             ~~~~~">
+        <location
+            file="/workspaces/squid_tv/app/src/main/AndroidManifest.xml"
+            line="19"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="AutoboxingStateCreation"
+        severity="Hint"
+        message="Prefer `mutableIntStateOf` instead of `mutableStateOf`"
+        category="Performance"
+        priority="3"
+        summary="`State&lt;T>` will autobox values assigned to this state. Use a specialized state type instead."
+        explanation="Calling `mutableStateOf&lt;T>()` when `T` is either backed by a primitive type on the JVM or is a value class results in a state implementation that requires all state values to be boxed. This usually causes an additional allocation for each state write, and adds some additional work to auto-unbox values when reading the value of the state. Instead, prefer to use a specialized primitive state implementation for `Int`, `Long`, `Float`, and `Double` when the state does not need to track null values and does not override the default `SnapshotMutationPolicy`. See `mutableIntStateOf()`, `mutableLongStateOf()`, `mutableFloatStateOf()`, and `mutableDoubleStateOf()` for more information."
+        errorLine1="    private val settingsInitialTab = mutableStateOf(0)"
+        errorLine2="                                     ~~~~~~~~~~~~~~">
+        <location
+            file="/workspaces/squid_tv/app/src/main/java/ru/local/shmel_tv/MainActivity.kt"
+            line="28"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="IconLocation"
+        severity="Warning"
+        message="Found bitmap drawable `res/drawable/app_background.png` in densityless folder"
+        category="Usability:Icons"
+        priority="5"
+        summary="Image defined in density-independent drawable folder"
+        explanation="The res/drawable folder is intended for density-independent graphics such as shapes defined in XML. For bitmaps, move it to `drawable-mdpi` and consider providing higher and lower resolution versions in `drawable-ldpi`, `drawable-hdpi` and `drawable-xhdpi`. If the icon **really** is density independent (for example a solid color) you can place it in `drawable-nodpi`."
+        url="https://developer.android.com/guide/practices/screens_support.html"
+        urls="https://developer.android.com/guide/practices/screens_support.html">
+        <location
+            file="/workspaces/squid_tv/app/src/main/res/drawable/app_background.png"/>
     </issue>
 
 </issues>

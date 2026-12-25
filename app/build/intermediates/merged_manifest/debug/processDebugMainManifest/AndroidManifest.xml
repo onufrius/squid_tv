@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="ru.local.shmel"
-    android:versionCode="220237408"
-    android:versionName="1.0.220237408" >
+    package="ru.local.shmel_tv"
+    android:versionCode="220320146"
+    android:versionName="1.0.220320146" >
 
     <uses-sdk
-        android:minSdkVersion="34"
+        android:minSdkVersion="29"
         android:targetSdkVersion="36" />
 
     <uses-permission android:name="android.permission.INTERNET" />
@@ -13,6 +13,13 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-feature
+        android:name="android.software.leanback"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
 
     <queries>
         <intent>
@@ -27,33 +34,34 @@
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
 
     <permission
-        android:name="ru.local.shmel.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="ru.local.shmel.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="ru.local.shmel_tv.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
         android:allowBackup="false"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:banner="@drawable/tv_banner"
         android:debuggable="true"
         android:extractNativeLibs="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Shmel"
+        android:label="Shmel_TV"
         android:roundIcon="@mipmap/ic_launcher"
         android:theme="@style/Theme.SquidProxy" >
         <activity
-            android:name="ru.local.squidproxy.MainActivity"
+            android:name="ru.local.shmel_tv.MainActivity"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
             </intent-filter>
         </activity>
 
         <service
-            android:name="ru.local.squidproxy.ProxyVpnService"
+            android:name="ru.local.shmel_tv.ProxyVpnService"
             android:exported="true"
             android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE" >
@@ -65,16 +73,6 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="vpn_http_proxy_tunnel" />
         </service>
-        <service
-            android:name="ru.local.squidproxy.ProxyQuickSettingsTileService"
-            android:exported="true"
-            android:icon="@drawable/ic_vpn"
-            android:label="Shmel"
-            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE" >
-            <intent-filter>
-                <action android:name="android.service.quicksettings.action.QS_TILE" />
-            </intent-filter>
-        </service>
 
         <activity
             android:name="androidx.compose.ui.tooling.PreviewActivity"
@@ -82,7 +80,7 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="ru.local.shmel.androidx-startup"
+            android:authorities="ru.local.shmel_tv.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"

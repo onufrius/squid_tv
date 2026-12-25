@@ -1,9 +1,9 @@
 <lint-module
     format="1"
-    dir="/workspaces/squid/app"
+    dir="/workspaces/squid_tv/app"
     name=":app"
     type="APP"
-    maven="SquidProxy:app:unspecified"
+    maven="Shmel_TV:app:unspecified"
     agpVersion="8.13.2"
     buildFolder="build"
     bootClassPath="/opt/android-sdk/platforms/android-36/android.jar:/opt/android-sdk/build-tools/35.0.0/core-lambda-stubs.jar"

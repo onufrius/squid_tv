@@ -7,13 +7,13 @@
         message="When targeting Android 13 or higher, posting a permission requires holding the `POST_NOTIFICATIONS` permission">
         <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
         <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/squidproxy/ProxyVpnService.kt"
-            line="483"
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/shmel_tv/ProxyVpnService.kt"
+            line="479"
             column="17"
-            startOffset="16789"
-            endLine="483"
+            startOffset="16615"
+            endLine="479"
             endColumn="74"
-            endOffset="16846"/>
+            endOffset="16672"/>
     </incident>
 
     <incident
@@ -21,13 +21,13 @@
         severity="warning"
         message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details">
         <location
-            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/squidproxy/Screens.kt"
-            line="112"
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/shmel_tv/Screens.kt"
+            line="488"
             column="32"
-            startOffset="3998"
-            endLine="112"
+            startOffset="22604"
+            endLine="488"
             endColumn="53"
-            endOffset="4019"/>
+            endOffset="22625"/>
         <map>
             <entry
                 name="queryAll"

@@ -10,7 +10,7 @@ val buildNumber = (System.currentTimeMillis() / 1_000L - 1_577_836_800L).toInt()
 val appVersionName = "1.0.$buildNumber"
 
 android {
-    namespace = "ru.local.squidproxy"
+    namespace = "ru.local.shmel_tv"
     compileSdk = 36
 
     signingConfigs {
@@ -26,13 +26,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "ru.local.shmel"
-        minSdk = 34
+        applicationId = "ru.local.shmel_tv"
+        minSdk = 29
         targetSdk = 36
         versionCode = buildNumber
         versionName = appVersionName
         ndk {
-            abiFilters += listOf("arm64-v8a", "x86_64")
+            abiFilters += listOf("armeabi-v7a", "arm64-v8a", "x86_64")
         }
     }
 
@@ -44,7 +44,7 @@ android {
 
     applicationVariants.all {
         outputs.all {
-            (this as ApkVariantOutput).outputFileName = "Shmel-$appVersionName.apk"
+            (this as ApkVariantOutput).outputFileName = "Shmel_TV-$appVersionName.apk"
         }
     }
 
@@ -76,7 +76,7 @@ tasks.configureEach {
                 versionLine.replace(contents, "Последняя собранная версия: `$appVersionName`")
             )
             if (name == "assembleDebug") {
-                val apkName = "Shmel-$appVersionName.apk"
+                val apkName = "Shmel_TV-$appVersionName.apk"
                 val builtApk = rootProject.file("app/build/outputs/apk/debug/$apkName")
                 check(builtApk.isFile) {
                     "Expected APK was not created: ${builtApk.absolutePath}"
@@ -101,6 +101,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.conscrypt.android)
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)
     implementation(fileTree("libs") { include("*.aar") })

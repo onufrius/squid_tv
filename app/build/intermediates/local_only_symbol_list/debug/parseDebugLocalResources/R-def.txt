@@ -2,9 +2,9 @@ R_DEF: Internal format may change without notice
 local
 drawable app_background
 drawable ic_vpn
+drawable tv_banner
 mipmap ic_launcher
 mipmap ic_launcher_background
 mipmap ic_launcher_foreground
 mipmap ic_launcher_monochrome
 style Theme.SquidProxy
-xml data_extraction_rules

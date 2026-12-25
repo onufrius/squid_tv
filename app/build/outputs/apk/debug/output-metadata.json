@@ -4,18 +4,18 @@
     "type": "APK",
     "kind": "Directory"
   },
-  "applicationId": "ru.local.shmel",
+  "applicationId": "ru.local.shmel_tv",
   "variantName": "debug",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 220237408,
-      "versionName": "1.0.220237408",
-      "outputFile": "Shmel-1.0.220237408.apk"
+      "versionCode": 220320146,
+      "versionName": "1.0.220320146",
+      "outputFile": "Shmel_TV-1.0.220320146.apk"
     }
   ],
   "elementType": "File",
-  "minSdkVersionForDexing": 34
+  "minSdkVersionForDexing": 29
 }
