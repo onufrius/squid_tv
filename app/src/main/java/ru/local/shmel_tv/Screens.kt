@@ -606,6 +606,8 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
     val state by TunnelState.status.collectAsStateWithLifecycle()
     val isRunning by TunnelState.isRunning.collectAsStateWithLifecycle()
     val traffic by TunnelState.traffic.collectAsStateWithLifecycle()
+    val dnsStatus by TunnelState.dnsStatus.collectAsStateWithLifecycle()
+    val tunnelConnectionStatus by TunnelState.tunnelConnectionStatus.collectAsStateWithLifecycle()
     val context = activity
     val scope = rememberCoroutineScope()
     var exitError by remember { mutableStateOf("") }
@@ -773,6 +775,16 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
                 IpAddressRow("Локальный IP", localIp)
                 IpAddressRow("Публичный IP без VPN", publicIpDirect)
                 IpAddressRow("Публичный IP с VPN", publicIpViaVpn)
+                Text(
+                    "DNS приложений: $dnsStatus",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "TCP приложений: $tunnelConnectionStatus",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
                 Text(
                     "Публичный IP проверяется через api.ipify.org.",
                     style = MaterialTheme.typography.bodySmall,

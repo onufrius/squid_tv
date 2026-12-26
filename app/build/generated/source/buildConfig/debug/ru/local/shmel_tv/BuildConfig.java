@@ -7,6 +7,6 @@ public final class BuildConfig {
   public static final boolean DEBUG = Boolean.parseBoolean("true");
   public static final String APPLICATION_ID = "ru.local.shmel_tv";
   public static final String BUILD_TYPE = "debug";
-  public static final int VERSION_CODE = 220392680;
-  public static final String VERSION_NAME = "1.0.220392680";
+  public static final int VERSION_CODE = 220441429;
+  public static final String VERSION_NAME = "1.0.220441429";
 }

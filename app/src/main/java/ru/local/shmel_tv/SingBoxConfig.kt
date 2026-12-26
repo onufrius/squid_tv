@@ -75,6 +75,7 @@ internal object SingBoxConfig {
               "outbounds":[${outboundFields.joinToString(",", "{", "}")}],
               "route":{
                 "rules":[
+                  {"port":53,"action":"hijack-dns"},
                   {"network":"udp","port":443,"action":"reject","method":"reply"}
                 ],
                 "auto_detect_interface":true,

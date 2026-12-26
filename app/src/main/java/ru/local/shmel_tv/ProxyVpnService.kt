@@ -67,6 +67,8 @@ object TunnelState {
     val status = MutableStateFlow(StatusState())
     val isRunning = MutableStateFlow(false)
     val traffic = MutableStateFlow(TrafficStats())
+    val dnsStatus = MutableStateFlow("Ожидаю DNS-запросы приложений")
+    val tunnelConnectionStatus = MutableStateFlow("Ожидаю TCP-соединения приложений")
     val activeProfileName = MutableStateFlow<String?>(null)
     val isAppVisible = MutableStateFlow(false)
     val stopCompleted = MutableSharedFlow<Unit>()
@@ -203,6 +205,8 @@ class ProxyVpnService : VpnService() {
 
         stopTunnelResources(updateState = false)
         settings = newSettings
+        TunnelState.dnsStatus.value = "Ожидаю DNS-запросы приложений"
+        TunnelState.tunnelConnectionStatus.value = "Ожидаю TCP-соединения приложений"
         if (healthCheck.status == "Подключено") {
             TunnelState.status.value = StatusState("Проверка...", "")
         }
@@ -427,7 +431,19 @@ class ProxyVpnService : VpnService() {
 
                 override fun writeConnectionEvents(
                     events: io.nekohasekai.libbox.ConnectionEvents
-                ) = Unit
+                ) {
+                    val iterator = events.iterator()
+                    while (iterator.hasNext()) {
+                        val connection = iterator.next().getConnection() ?: continue
+                        if (connection.getInbound() == "tun-in") {
+                            val outbound = connection.getOutbound()
+                                .takeIf(String::isNotBlank)
+                                ?: connection.getOutboundType().ifBlank { "неизвестен" }
+                            TunnelState.tunnelConnectionStatus.value =
+                                "${connection.getNetwork()} через $outbound"
+                        }
+                    }
+                }
             },
             options
         )

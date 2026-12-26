@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ru.local.shmel_tv.BackgroundRestrictionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-25T20:11:39.780Z" hostname="codespaces-49cf23" time="0.008">
+<testsuite name="ru.local.shmel_tv.BackgroundRestrictionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-26T09:44:50.486Z" hostname="codespaces-49cf23" time="0.005">
   <properties/>
-  <testcase name="warnsOnlyWhenAndroidRestrictsBackgroundAndBatteryIsNotIgnored" classname="ru.local.shmel_tv.BackgroundRestrictionTest" time="0.008"/>
+  <testcase name="warnsOnlyWhenAndroidRestrictsBackgroundAndBatteryIsNotIgnored" classname="ru.local.shmel_tv.BackgroundRestrictionTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

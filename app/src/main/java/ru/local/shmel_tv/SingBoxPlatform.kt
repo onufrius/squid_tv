@@ -30,7 +30,9 @@ internal class SingBoxPlatform(
     private val vpnService: VpnService,
     private val onTunEstablished: (android.os.ParcelFileDescriptor) -> Unit
 ) : PlatformInterface {
-    override fun localDNSTransport(): LocalDNSTransport? = null
+    private val dnsTransport = AndroidLocalDnsTransport(vpnService)
+
+    override fun localDNSTransport(): LocalDNSTransport = dnsTransport
 
     override fun usePlatformAutoDetectInterfaceControl(): Boolean = true
 
@@ -48,6 +50,7 @@ internal class SingBoxPlatform(
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             builder.setMetered(false)
         }
+        builder.setUnderlyingNetworks(arrayOf(dnsTransport.underlyingNetwork()))
 
         addPrefixes(options.getInet4Address(), builder::addAddress)
         addPrefixes(options.getInet6Address(), builder::addAddress)

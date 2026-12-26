@@ -43,6 +43,8 @@ class SingBoxConfigTest {
         )
 
         assertTrue(config.contains("\"type\":\"local\",\"tag\":\"system-dns\""))
+        assertTrue(config.contains("\"port\":53,\"action\":\"hijack-dns\""))
+        assertFalse(config.contains("\"tag\":\"dns-direct\""))
         assertFalse(config.contains("/dns-query"))
         assertFalse(config.contains("cloudflare-dns.com"))
         assertTrue(config.contains("\"network\":\"udp\",\"port\":443,\"action\":\"reject\""))
