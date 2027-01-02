@@ -608,6 +608,7 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
     val traffic by TunnelState.traffic.collectAsStateWithLifecycle()
     val dnsStatus by TunnelState.dnsStatus.collectAsStateWithLifecycle()
     val tunnelConnectionStatus by TunnelState.tunnelConnectionStatus.collectAsStateWithLifecycle()
+    val tunRouteStatus by TunnelState.tunRouteStatus.collectAsStateWithLifecycle()
     val context = activity
     val scope = rememberCoroutineScope()
     var exitError by remember { mutableStateOf("") }
@@ -752,6 +753,12 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
             Spacer(Modifier.width(8.dp))
             Text(state.status, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.weight(1f))
+            Text(
+                text = "v${BuildConfig.VERSION_NAME}",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelSmall
+            )
+            Spacer(Modifier.width(8.dp))
             TextButton(onClick = onOpenSettings) { Text("Профили") }
         }
         Spacer(Modifier.height(12.dp))
@@ -777,6 +784,11 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
                 IpAddressRow("Публичный IP с VPN", publicIpViaVpn)
                 Text(
                     "DNS приложений: $dnsStatus",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Text(
+                    "Маршруты TUN: $tunRouteStatus",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -884,14 +896,6 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
                 )
             }
         }
-        Spacer(Modifier.weight(1f))
-        Text(
-            text = "Версия ${BuildConfig.VERSION_NAME}",
-            modifier = Modifier.fillMaxWidth(),
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            style = MaterialTheme.typography.labelSmall,
-            textAlign = TextAlign.Center
-        )
     }
 }
 

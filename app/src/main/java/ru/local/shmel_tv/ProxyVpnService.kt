@@ -69,6 +69,7 @@ object TunnelState {
     val traffic = MutableStateFlow(TrafficStats())
     val dnsStatus = MutableStateFlow("Ожидаю DNS-запросы приложений")
     val tunnelConnectionStatus = MutableStateFlow("Ожидаю TCP-соединения приложений")
+    val tunRouteStatus = MutableStateFlow("Маршруты TUN не установлены")
     val activeProfileName = MutableStateFlow<String?>(null)
     val isAppVisible = MutableStateFlow(false)
     val stopCompleted = MutableSharedFlow<Unit>()
@@ -207,6 +208,7 @@ class ProxyVpnService : VpnService() {
         settings = newSettings
         TunnelState.dnsStatus.value = "Ожидаю DNS-запросы приложений"
         TunnelState.tunnelConnectionStatus.value = "Ожидаю TCP-соединения приложений"
+        TunnelState.tunRouteStatus.value = "Настраиваю маршруты TUN"
         if (healthCheck.status == "Подключено") {
             TunnelState.status.value = StatusState("Проверка...", "")
         }

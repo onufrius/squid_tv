@@ -46,11 +46,11 @@ internal class SingBoxPlatform(
         val builder = vpnService.Builder()
             .setSession("Shmel_TV")
             .setMtu(options.getMTU())
+        var routeStatus = "auto_route disabled"
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             builder.setMetered(false)
         }
-        builder.setUnderlyingNetworks(arrayOf(dnsTransport.underlyingNetwork()))
 
         addPrefixes(options.getInet4Address(), builder::addAddress)
         addPrefixes(options.getInet6Address(), builder::addAddress)
@@ -59,19 +59,11 @@ internal class SingBoxPlatform(
             if (options.getDNSMode()?.getValue() != Libbox.DNSModeDisabled) {
                 options.getDNSServerAddress().toList().forEach(builder::addDnsServer)
             }
+            val ipv4Routes: List<RoutePrefix>
+            val ipv6Routes: List<RoutePrefix>
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                val ipv4Routes = options.getInet4RouteAddress().toList()
-                if (ipv4Routes.isNotEmpty()) {
-                    addPrefixes(ipv4Routes.iteratorAdapter(), builder::addRoute)
-                } else if (options.getInet4Address().hasNext()) {
-                    builder.addRoute("0.0.0.0", 0)
-                }
-                val ipv6Routes = options.getInet6RouteAddress().toList()
-                if (ipv6Routes.isNotEmpty()) {
-                    addPrefixes(ipv6Routes.iteratorAdapter(), builder::addRoute)
-                } else if (options.getInet6Address().hasNext()) {
-                    builder.addRoute("::", 0)
-                }
+                ipv4Routes = options.getInet4RouteAddress().toList()
+                ipv6Routes = options.getInet6RouteAddress().toList()
                 options.getInet4RouteExcludeAddress().toList().forEach {
                     builder.excludeRoute(
                         android.net.IpPrefix(InetAddress.getByName(it.address()), it.prefix())
@@ -83,8 +75,40 @@ internal class SingBoxPlatform(
                     )
                 }
             } else {
-                addPrefixes(options.getInet4RouteRange(), builder::addRoute)
-                addPrefixes(options.getInet6RouteRange(), builder::addRoute)
+                ipv4Routes = options.getInet4RouteRange().toList()
+                ipv6Routes = options.getInet6RouteRange().toList()
+            }
+            val hasIpv4Exclusions = options.getInet4RouteExcludeAddress().hasNext()
+            val hasIpv6Exclusions = options.getInet6RouteExcludeAddress().hasNext()
+            if (ipv4Routes.isNotEmpty()) {
+                addPrefixes(ipv4Routes.iteratorAdapter(), builder::addRoute)
+            } else if (options.getInet4Address().hasNext() && !hasIpv4Exclusions) {
+                builder.addRoute("0.0.0.0", 0)
+            }
+            if (ipv6Routes.isNotEmpty()) {
+                addPrefixes(ipv6Routes.iteratorAdapter(), builder::addRoute)
+            } else if (options.getInet6Address().hasNext() && !hasIpv6Exclusions) {
+                builder.addRoute("::", 0)
+            }
+            routeStatus = buildString {
+                append("IPv4: ")
+                append(
+                    routeSummary(
+                        ipv4Routes,
+                        options.getInet4Address().hasNext(),
+                        hasIpv4Exclusions,
+                        "0.0.0.0/0"
+                    )
+                )
+                append("; IPv6: ")
+                append(
+                    routeSummary(
+                        ipv6Routes,
+                        options.getInet6Address().hasNext(),
+                        hasIpv6Exclusions,
+                        "::/0"
+                    )
+                )
             }
         }
 
@@ -95,12 +119,9 @@ internal class SingBoxPlatform(
         } else if (excludePackages.isNotEmpty()) {
             excludePackages.forEach(builder::addDisallowedApplication)
         }
-        if (!options.getInet6Address().hasNext()) {
-            builder.allowFamily(OsConstants.AF_INET)
-        }
-
         val descriptor = builder.establish()
             ?: throw IOException("Не удалось создать Android VPN-интерфейс")
+        TunnelState.tunRouteStatus.value = routeStatus
         onTunEstablished(descriptor)
         return descriptor.fd
     }
@@ -228,6 +249,18 @@ internal class SingBoxPlatform(
             val prefix = prefixes.next()
             add(prefix.address(), prefix.prefix())
         }
+    }
+
+    private fun routeSummary(
+        routes: List<RoutePrefix>,
+        hasAddress: Boolean,
+        hasExclusions: Boolean,
+        fallbackRoute: String
+    ): String = when {
+        routes.isNotEmpty() -> routes.joinToString { "${it.address()}/${it.prefix()}" }
+        hasAddress && !hasExclusions -> fallbackRoute
+        hasAddress -> "no routes; exclusions present"
+        else -> "disabled"
     }
 
     private fun List<RoutePrefix>.iteratorAdapter(): RoutePrefixIterator =
