@@ -102,6 +102,13 @@ internal class SingBoxPlatform(
                     builder.excludeRoute(android.net.IpPrefix(it, it.address.size * 8))
                 }
             }
+            val legacyDnsRouteExclusions = if (
+                Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
+            ) {
+                legacyDnsRouteExclusions(dnsServers)
+            } else {
+                emptyList()
+            }
             val hasIpv4Exclusions = options.getInet4RouteExcludeAddress().hasNext()
             val hasIpv6Exclusions = options.getInet6RouteExcludeAddress().hasNext()
             val appliedIpv4Routes = applyRoutes(
@@ -109,7 +116,7 @@ internal class SingBoxPlatform(
                 options.getInet4Address().hasNext(),
                 hasIpv4Exclusions,
                 InetAddress.getByName("0.0.0.0"),
-                dnsServers.filterIsInstance<Inet4Address>(),
+                legacyDnsRouteExclusions.filterIsInstance<Inet4Address>(),
                 builder
             )
             val appliedIpv6Routes = applyRoutes(
@@ -117,7 +124,7 @@ internal class SingBoxPlatform(
                 options.getInet6Address().hasNext(),
                 hasIpv6Exclusions,
                 InetAddress.getByName("::"),
-                dnsServers.filterIsInstance<Inet6Address>(),
+                legacyDnsRouteExclusions.filterIsInstance<Inet6Address>(),
                 builder
             )
             routeStatus = buildString {

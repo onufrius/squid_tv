@@ -1,9 +1,13 @@
 package ru.local.shmel_tv
 
 import java.math.BigInteger
+import java.net.Inet4Address
 import java.net.InetAddress
 
 internal data class IpRoute(val address: InetAddress, val prefixLength: Int)
+
+internal fun legacyDnsRouteExclusions(dnsServers: List<InetAddress>): List<InetAddress> =
+    dnsServers.filterIsInstance<Inet4Address>().take(1)
 
 internal fun excludeIpAddresses(
     routes: List<IpRoute>,
