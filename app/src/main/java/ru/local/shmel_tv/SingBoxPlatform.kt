@@ -64,10 +64,13 @@ internal class SingBoxPlatform(
         addPrefixes(options.getInet4Address(), builder::addAddress)
 
         if (options.getAutoRoute()) {
-            val dnsServers = dnsTransport.dnsServers()
+            val dnsServers = dnsServersForVpn(
+                dnsTransport.dnsServers(),
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+            )
             dnsServers.forEach(builder::addDnsServer)
             TunnelState.dnsStatus.value =
-                "IPv4 DNS вне прокси: ${dnsServers.joinToString { it.hostAddress }}"
+                "IPv4 DNS вне TUN: ${dnsServers.joinToString { it.hostAddress }}"
             val ipv4Routes: List<IpRoute>
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 ipv4Routes = options.getInet4RouteAddress().toList().map {
@@ -91,7 +94,7 @@ internal class SingBoxPlatform(
             val legacyDnsRouteExclusions = if (
                 Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU
             ) {
-                legacyDnsRouteExclusions(dnsServers)
+                dnsServers
             } else {
                 emptyList()
             }

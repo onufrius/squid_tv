@@ -6,8 +6,13 @@ import java.net.InetAddress
 
 internal data class IpRoute(val address: InetAddress, val prefixLength: Int)
 
-internal fun legacyDnsRouteExclusions(dnsServers: List<InetAddress>): List<InetAddress> =
-    dnsServers.filterIsInstance<Inet4Address>().take(1)
+internal fun dnsServersForVpn(
+    dnsServers: List<InetAddress>,
+    supportsRouteExclusions: Boolean
+): List<Inet4Address> {
+    val ipv4Servers = dnsServers.filterIsInstance<Inet4Address>().distinct()
+    return if (supportsRouteExclusions) ipv4Servers else ipv4Servers.take(1)
+}
 
 internal fun excludeIpAddresses(
     routes: List<IpRoute>,

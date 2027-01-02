@@ -1,13 +1,14 @@
 package ru.local.shmel_tv
 
 import java.net.InetAddress
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class IpRouteExclusionsTest {
     @Test
-    fun legacyAndroidBypassesOnlyOneIpv4DnsAddressToBoundRouteCount() {
+    fun legacyAndroidUsesOnlyDnsAddressItCanExcludeFromTheTunnel() {
         val dnsServers = listOf(
             InetAddress.getByName("192.0.2.53"),
             InetAddress.getByName("192.0.2.54"),
@@ -15,15 +16,32 @@ class IpRouteExclusionsTest {
             InetAddress.getByName("2001:db8::54")
         )
 
-        val exclusions = legacyDnsRouteExclusions(dnsServers)
+        val configuredDnsServers = dnsServersForVpn(dnsServers, supportsRouteExclusions = false)
         val routes = excludeIpAddresses(
             listOf(IpRoute(InetAddress.getByName("0.0.0.0"), 0)),
-            exclusions
+            configuredDnsServers
         )
 
-        assertTrue(exclusions.single() is java.net.Inet4Address)
+        assertEquals(listOf(InetAddress.getByName("192.0.2.53")), configuredDnsServers)
         assertTrue(routes.size <= 32)
-        assertFalse(routes.any { ipRouteContains(it, exclusions.single()) })
+        assertFalse(routes.any { ipRouteContains(it, configuredDnsServers.single()) })
+    }
+
+    @Test
+    fun modernAndroidConfiguresAllIpv4DnsAddressesForExclusion() {
+        val dnsServers = listOf(
+            InetAddress.getByName("192.0.2.53"),
+            InetAddress.getByName("192.0.2.54"),
+            InetAddress.getByName("2001:db8::53")
+        )
+
+        assertEquals(
+            listOf(
+                InetAddress.getByName("192.0.2.53"),
+                InetAddress.getByName("192.0.2.54")
+            ),
+            dnsServersForVpn(dnsServers, supportsRouteExclusions = true)
+        )
     }
 
     @Test
