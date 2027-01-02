@@ -9,9 +9,8 @@ import io.nekohasekai.libbox.ExchangeContext
 import io.nekohasekai.libbox.Func
 import io.nekohasekai.libbox.LocalDNSTransport
 import java.io.IOException
-import java.net.InetAddress
 import java.net.Inet4Address
-import java.net.Inet6Address
+import java.net.InetAddress
 import java.net.UnknownHostException
 import java.util.concurrent.atomic.AtomicBoolean
 
@@ -40,9 +39,10 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
         val servers = connectivityManager.getLinkProperties(underlyingNetwork())
             ?.dnsServers
             .orEmpty()
+            .filterIsInstance<Inet4Address>()
             .distinct()
         if (servers.isEmpty()) {
-            throw IOException("Физическая сеть не предоставила DNS-серверы")
+            throw IOException("Физическая сеть не предоставила IPv4 DNS-сервер")
         }
         return servers
     }
@@ -67,15 +67,12 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
         })
         if (cancelled.get()) return
         try {
-            val addresses = physicalNetwork.getAllByName(domain)
-                .filter {
-                    when {
-                        network.endsWith("4") -> it is Inet4Address
-                        network.endsWith("6") -> it is Inet6Address
-                        else -> true
-                    }
-                }
-                .map { it.hostAddress }
+            val addresses = (if (network.endsWith("6")) {
+                emptyList()
+            } else {
+                physicalNetwork.getAllByName(domain)
+                    .filterIsInstance<Inet4Address>()
+            }).map { it.hostAddress }
             if (cancelled.get()) return
             if (addresses.isEmpty()) {
                 TunnelState.dnsStatus.value =

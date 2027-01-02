@@ -27,7 +27,6 @@ import io.nekohasekai.libbox.TunOptions
 import io.nekohasekai.libbox.WIFIState
 import java.io.IOException
 import java.net.Inet4Address
-import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.NetworkInterface
 import java.net.SocketException
@@ -63,20 +62,15 @@ internal class SingBoxPlatform(
         }
 
         addPrefixes(options.getInet4Address(), builder::addAddress)
-        addPrefixes(options.getInet6Address(), builder::addAddress)
 
         if (options.getAutoRoute()) {
             val dnsServers = dnsTransport.dnsServers()
             dnsServers.forEach(builder::addDnsServer)
             TunnelState.dnsStatus.value =
-                "DNS вне прокси: ${dnsServers.joinToString { it.hostAddress }}"
+                "IPv4 DNS вне прокси: ${dnsServers.joinToString { it.hostAddress }}"
             val ipv4Routes: List<IpRoute>
-            val ipv6Routes: List<IpRoute>
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 ipv4Routes = options.getInet4RouteAddress().toList().map {
-                    IpRoute(InetAddress.getByName(it.address()), it.prefix())
-                }
-                ipv6Routes = options.getInet6RouteAddress().toList().map {
                     IpRoute(InetAddress.getByName(it.address()), it.prefix())
                 }
                 options.getInet4RouteExcludeAddress().toList().forEach {
@@ -84,16 +78,8 @@ internal class SingBoxPlatform(
                         android.net.IpPrefix(InetAddress.getByName(it.address()), it.prefix())
                     )
                 }
-                options.getInet6RouteExcludeAddress().toList().forEach {
-                    builder.excludeRoute(
-                        android.net.IpPrefix(InetAddress.getByName(it.address()), it.prefix())
-                    )
-                }
             } else {
                 ipv4Routes = options.getInet4RouteRange().toList().map {
-                    IpRoute(InetAddress.getByName(it.address()), it.prefix())
-                }
-                ipv6Routes = options.getInet6RouteRange().toList().map {
                     IpRoute(InetAddress.getByName(it.address()), it.prefix())
                 }
             }
@@ -110,21 +96,12 @@ internal class SingBoxPlatform(
                 emptyList()
             }
             val hasIpv4Exclusions = options.getInet4RouteExcludeAddress().hasNext()
-            val hasIpv6Exclusions = options.getInet6RouteExcludeAddress().hasNext()
             val appliedIpv4Routes = applyRoutes(
                 ipv4Routes,
                 options.getInet4Address().hasNext(),
                 hasIpv4Exclusions,
                 InetAddress.getByName("0.0.0.0"),
                 legacyDnsRouteExclusions.filterIsInstance<Inet4Address>(),
-                builder
-            )
-            val appliedIpv6Routes = applyRoutes(
-                ipv6Routes,
-                options.getInet6Address().hasNext(),
-                hasIpv6Exclusions,
-                InetAddress.getByName("::"),
-                legacyDnsRouteExclusions.filterIsInstance<Inet6Address>(),
                 builder
             )
             routeStatus = buildString {
@@ -137,16 +114,7 @@ internal class SingBoxPlatform(
                         "0.0.0.0/0"
                     )
                 )
-                append("; IPv6: ")
-                append(
-                    routeSummary(
-                        appliedIpv6Routes,
-                        options.getInet6Address().hasNext(),
-                        hasIpv6Exclusions,
-                        "::/0"
-                    )
-                )
-                append("; DNS вне TUN: ")
+                append("; IPv6: disabled; DNS вне TUN: ")
                 append(dnsServers.joinToString { it.hostAddress })
             }
         }
@@ -256,15 +224,23 @@ internal class SingBoxPlatform(
                 setIndex(systemInterface.index)
                 setMTU(systemInterface.mtu)
                 setName(name)
-                setAddresses(systemInterface.interfaceAddresses.map {
-                    "${it.address.hostAddress}/${it.networkPrefixLength}"
-                }.iteratorAdapter())
+                setAddresses(systemInterface.interfaceAddresses
+                    .filter { it.address is Inet4Address }
+                    .map { "${it.address.hostAddress}/${it.networkPrefixLength}" }
+                    .iteratorAdapter())
                 setFlags(flags)
                 setType(type)
-                setDNSServer(properties.dnsServers.mapNotNull { it.hostAddress }.iteratorAdapter())
+                setDNSServer(properties.dnsServers
+                    .filterIsInstance<Inet4Address>()
+                    .mapNotNull { it.hostAddress }
+                    .iteratorAdapter())
                 setGateway(properties.routes
                     .filter { it.destination.prefixLength == 0 }
-                    .mapNotNull { it.gateway?.hostAddress }
+                    .mapNotNull { route ->
+                        route.gateway
+                            ?.takeIf { address -> address is Inet4Address }
+                            ?.hostAddress
+                    }
                     .iteratorAdapter())
                 setMetered(!capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_NOT_METERED))
             }

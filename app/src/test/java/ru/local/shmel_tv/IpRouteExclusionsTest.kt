@@ -40,17 +40,4 @@ class IpRouteExclusionsTest {
         assertTrue(routes.any { ipRouteContains(it, neighbor) })
     }
 
-    @Test
-    fun excludesIpv6DnsServerFromDefaultRoute() {
-        val dnsServer = InetAddress.getByName("2001:db8::53")
-        val neighbor = InetAddress.getByName("2001:db8::54")
-
-        val routes = excludeIpAddresses(
-            listOf(IpRoute(InetAddress.getByName("::"), 0)),
-            listOf(dnsServer)
-        )
-
-        assertFalse(routes.any { ipRouteContains(it, dnsServer) })
-        assertTrue(routes.any { ipRouteContains(it, neighbor) })
-    }
 }
