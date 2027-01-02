@@ -886,6 +886,7 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
                         stopVpnService(context)
                     }
                 },
+                enabled = isRunning || state.status != "Проверка...",
                 modifier = Modifier.widthIn(min = 220.dp)
             ) {
                 Text(if (isOff) "Подключить" else "Отключить")

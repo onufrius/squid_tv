@@ -124,6 +124,10 @@ class ProxyVpnService : VpnService() {
             requestStop()
             return START_NOT_STICKY
         }
+        if (startJob?.isCompleted == false || stopJob?.isActive == true) {
+            Log.w("ProxyVpnService", "Ignoring VPN start during an active lifecycle transition")
+            return START_NOT_STICKY
+        }
         stopRequested = false
         terminalFailure = null
         TunnelState.lastErrorMessage.value = null
@@ -140,7 +144,6 @@ class ProxyVpnService : VpnService() {
             startForeground(NOTIFICATION_ID, notification)
         }
         observeTunnelStatus()
-        startJob?.cancel()
         startJob = scope.launch {
             try {
                 val saved = SettingsStore.loadAll(applicationContext)
