@@ -53,6 +53,20 @@ kotlin = "2.0.21"
    MavenCentral dependency, and connects to the library every time, which
    makes it more flexible but also much slower.
 
+/workspaces/squid_tv/app/build.gradle.kts:35: Warning: Missing x86_64 ABI support for ChromeOS [ChromeOsAbiSupport]
+            abiFilters += listOf("armeabi-v7a")
+                          ~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ChromeOsAbiSupport":
+   To properly support ChromeOS, your Android application should have an x86
+   and/or x86_64 binary as part of the build configuration. To fix the issue,
+   ensure your files are properly optimized for ARM; the binary translator
+   will then ensure compatibility with x86. Alternatively, add an abiSplit for
+   x86 within your build.gradle file and create the required x86
+   dependencies.
+
+   https://developer.android.com/ndk/guides/abis
+
 /workspaces/squid_tv/app/src/main/AndroidManifest.xml:19: Warning: The attribute android:allowBackup is deprecated from Android 12 and higher and may be removed in future versions. Consider adding the attribute android:dataExtractionRules specifying an @xml resource which configures cloud backups and device transfers on Android 12 and higher. [DataExtractionRules]
         android:allowBackup="false"
                              ~~~~~
@@ -72,6 +86,19 @@ kotlin = "2.0.21"
 
    https://developer.android.com/about/versions/12/backup-restore#xml-changes
    https://goo.gle/DataExtractionRules
+
+/workspaces/squid_tv/app/src/main/java/ru/local/shmel_tv/SingBoxPlatform.kt:60: Warning: Unnecessary; SDK_INT is always >= 29 [ObsoleteSdkInt]
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+   Explanation for issues of type "ObsoleteSdkInt":
+   This check flags version checks that are not necessary, because the
+   minSdkVersion (or surrounding known API level) is already at least as high
+   as the version checked for.
+
+   Similarly, it also looks for resources in -vNN folders, such as values-v14
+   where the version qualifier is less than or equal to the minSdkVersion,
+   where the contents should be merged into the best folder.
 
 /workspaces/squid_tv/app/src/main/java/ru/local/shmel_tv/MainActivity.kt:28: Hint: Prefer mutableIntStateOf instead of mutableStateOf [AutoboxingStateCreation from androidx.compose.runtime]
     private val settingsInitialTab = mutableStateOf(0)
@@ -103,4 +130,4 @@ kotlin = "2.0.21"
 
    https://developer.android.com/guide/practices/screens_support.html
 
-0 errors, 12 warnings, 1 hint
+0 errors, 14 warnings, 1 hint

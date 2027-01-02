@@ -209,6 +209,35 @@
     </incident>
 
     <incident
+        id="ChromeOsAbiSupport"
+        severity="warning"
+        message="Missing x86_64 ABI support for ChromeOS">
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="35"
+            column="27"
+            startOffset="987"
+            endLine="35"
+            endColumn="48"
+            endOffset="1008"/>
+    </incident>
+
+    <incident
+        id="ObsoleteSdkInt"
+        severity="warning"
+        message="Unnecessary; `SDK_INT` is always >= 29">
+        <fix-data conditional="true"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/shmel_tv/SingBoxPlatform.kt"
+            line="60"
+            column="13"
+            startOffset="2328"
+            endLine="60"
+            endColumn="59"
+            endOffset="2374"/>
+    </incident>
+
+    <incident
         id="AutoboxingStateCreation"
         severity="informational"
         message="Prefer `mutableIntStateOf` instead of `mutableStateOf`">

@@ -10,12 +10,12 @@
                     <map id="android.settings.APPLICATION_DETAILS_SETTINGS (used to start an activity)">
                         <location id="0"
                             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/shmel_tv/Screens.kt"
-                            line="648"
+                            line="706"
                             column="33"
-                            startOffset="29574"
-                            endLine="651"
+                            startOffset="32207"
+                            endLine="709"
                             endColumn="34"
-                            endOffset="29785"/>
+                            endOffset="32418"/>
                     </map>
             </map>
     </map>

@@ -6,7 +6,7 @@
     debuggable="true"
     mergedManifest="build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml"
     partialResultsDir="build/intermediates/unit_test_lint_partial_results/debug/lintAnalyzeDebugUnitTest/out"
-    desugaredMethodsFiles="/home/vscode/.gradle/caches/8.13/transforms/361d366fd2127aae29ddbef96ba9e057/transformed/D8BackportedDesugaredMethods.txt">
+    desugaredMethodsFiles="/home/vscode/.gradle/caches/8.13/transforms/e452909d34a1c296528a51a948736763/transformed/D8BackportedDesugaredMethods.txt">
   <buildFeatures
       namespacing="REQUIRED"/>
   <sourceProviders>

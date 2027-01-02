@@ -8,12 +8,12 @@
         <fix-data missing="android.permission.POST_NOTIFICATIONS"/>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/shmel_tv/ProxyVpnService.kt"
-            line="479"
+            line="520"
             column="17"
-            startOffset="16615"
-            endLine="479"
+            startOffset="19161"
+            endLine="520"
             endColumn="74"
-            endOffset="16672"/>
+            endOffset="19218"/>
     </incident>
 
     <incident
@@ -22,12 +22,12 @@
         message="Consider adding a `&lt;queries>` declaration to your manifest when calling this method; see https://g.co/dev/packagevisibility for details">
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/ru/local/shmel_tv/Screens.kt"
-            line="488"
+            line="503"
             column="32"
-            startOffset="22604"
-            endLine="488"
+            startOffset="23472"
+            endLine="503"
             endColumn="53"
-            endOffset="22625"/>
+            endOffset="23493"/>
         <map>
             <entry
                 name="queryAll"

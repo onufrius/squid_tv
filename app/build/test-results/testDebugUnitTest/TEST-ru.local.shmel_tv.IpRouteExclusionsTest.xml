@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ru.local.shmel_tv.IpRouteExclusionsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-02T10:43:28.453Z" hostname="codespaces-49cf23" time="0.011">
+<testsuite name="ru.local.shmel_tv.IpRouteExclusionsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2027-01-02T12:44:28.222Z" hostname="codespaces-49cf23" time="0.013">
   <properties/>
-  <testcase name="excludesIpv6DnsServerFromDefaultRoute" classname="ru.local.shmel_tv.IpRouteExclusionsTest" time="0.008"/>
-  <testcase name="excludesIpv4DnsServerFromDefaultRouteWithoutExcludingNeighbors" classname="ru.local.shmel_tv.IpRouteExclusionsTest" time="0.003"/>
+  <testcase name="legacyAndroidBypassesOnlyOneIpv4DnsAddressToBoundRouteCount" classname="ru.local.shmel_tv.IpRouteExclusionsTest" time="0.01"/>
+  <testcase name="excludesIpv4DnsServerFromDefaultRouteWithoutExcludingNeighbors" classname="ru.local.shmel_tv.IpRouteExclusionsTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>

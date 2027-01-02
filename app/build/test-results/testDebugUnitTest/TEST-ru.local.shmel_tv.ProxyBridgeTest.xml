@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ru.local.shmel_tv.ProxyBridgeTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2027-01-02T10:43:28.470Z" hostname="codespaces-49cf23" time="0.17">
+<testsuite name="ru.local.shmel_tv.ProxyBridgeTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2027-01-02T12:44:28.246Z" hostname="codespaces-49cf23" time="0.129">
   <properties/>
-  <testcase name="healthCheckRejectsBadGatewayResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.123"/>
-  <testcase name="healthCheckUsesRequestedConnectTarget" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.003"/>
-  <testcase name="quicFallbackDoesNotAnswerOtherUdpPorts" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.002"/>
-  <testcase name="healthCheckReportsForbiddenConnectResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.003"/>
+  <testcase name="healthCheckRejectsBadGatewayResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.078"/>
+  <testcase name="healthCheckUsesRequestedConnectTarget" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.006"/>
+  <testcase name="quicFallbackDoesNotAnswerOtherUdpPorts" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.0"/>
+  <testcase name="healthCheckReportsForbiddenConnectResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.004"/>
   <testcase name="quicInitialForUdp443GetsVersionNegotiationResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.009"/>
   <testcase name="httpConnectTunnelRejectsForbiddenResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.006"/>
   <testcase name="httpConnectTunnelAcceptsSuccessfulResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.004"/>
-  <testcase name="quicV2InitialGetsVersionNegotiationResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.0"/>
+  <testcase name="quicV2InitialGetsVersionNegotiationResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.001"/>
   <testcase name="quicGreaseInitialGetsVersionNegotiationResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.0"/>
-  <testcase name="healthCheckReportsProxyAuthorizationFailure" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.005"/>
-  <testcase name="healthCheckRejectsRedirectResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.004"/>
-  <testcase name="healthCheckAcceptsSuccessfulConnectResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.004"/>
+  <testcase name="healthCheckReportsProxyAuthorizationFailure" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.004"/>
+  <testcase name="healthCheckRejectsRedirectResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.007"/>
+  <testcase name="healthCheckAcceptsSuccessfulConnectResponse" classname="ru.local.shmel_tv.ProxyBridgeTest" time="0.005"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
