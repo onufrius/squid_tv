@@ -604,6 +604,7 @@ suspend fun stopVpnServiceAndWait(context: Context) = coroutineScope {
 @Composable
 fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
     val state by TunnelState.status.collectAsStateWithLifecycle()
+    val lastErrorMessage by TunnelState.lastErrorMessage.collectAsStateWithLifecycle()
     val isRunning by TunnelState.isRunning.collectAsStateWithLifecycle()
     val traffic by TunnelState.traffic.collectAsStateWithLifecycle()
     val dnsStatus by TunnelState.dnsStatus.collectAsStateWithLifecycle()
@@ -621,6 +622,45 @@ fun MainScreen(onOpenSettings: () -> Unit, activity: MainActivity) {
     val activeProfileName by TunnelState.activeProfileName.collectAsStateWithLifecycle()
     var showBatteryOptimizationWarning by remember { mutableStateOf(false) }
     var openAppDetailsForBackgroundRestriction by remember { mutableStateOf(false) }
+
+    lastErrorMessage?.let { message ->
+        val pages = remember(message) { paginateErrorMessage(message) }
+        var page by remember(message) { mutableIntStateOf(0) }
+        AlertDialog(
+            onDismissRequest = { TunnelState.lastErrorMessage.value = null },
+            title = { Text("Ошибка VPN") },
+            text = {
+                Text(
+                    text = pages[page],
+                    modifier = Modifier.heightIn(min = 96.dp)
+                )
+            },
+            confirmButton = {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    if (pages.size > 1) {
+                        TextButton(
+                            onClick = { page-- },
+                            enabled = page > 0
+                        ) {
+                            Text("Назад")
+                        }
+                        Text("${page + 1}/${pages.size}")
+                        TextButton(
+                            onClick = { page++ },
+                            enabled = page < pages.lastIndex
+                        ) {
+                            Text("Далее")
+                        }
+                    }
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { TunnelState.lastErrorMessage.value = null }) {
+                    Text("Закрыть")
+                }
+            }
+        )
+    }
 
     LaunchedEffect(context) {
         val powerManager = context.getSystemService(PowerManager::class.java)

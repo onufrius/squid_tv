@@ -66,16 +66,18 @@ internal object SingBoxConfig {
                   "address":["10.8.0.1/30"],
                   "mtu":1500,
                   "auto_route":true,
-                  "dns_mode":"hijack",
-                  "dns_address":["10.8.0.2"],
+                  "dns_mode":"disabled",
                   "stack":"system",
                   $appRouting
                 }
               ],
-              "outbounds":[${outboundFields.joinToString(",", "{", "}")}],
+              "outbounds":[
+                {"type":"direct","tag":"dns-direct"},
+                ${outboundFields.joinToString(",", "{", "}")}
+              ],
               "route":{
                 "rules":[
-                  {"port":53,"action":"hijack-dns"},
+                  {"port":[53,853],"action":"route","outbound":"dns-direct"},
                   {"network":"udp","port":443,"action":"reject","method":"reply"}
                 ],
                 "auto_detect_interface":true,

@@ -9,6 +9,7 @@ import io.nekohasekai.libbox.ExchangeContext
 import io.nekohasekai.libbox.Func
 import io.nekohasekai.libbox.LocalDNSTransport
 import java.io.IOException
+import java.net.InetAddress
 import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.UnknownHostException
@@ -27,6 +28,17 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
             ?: findUnderlyingNetwork()
             ?: throw IOException("Нет физического подключения для системного DNS")
 
+    fun dnsServers(): List<InetAddress> {
+        val servers = connectivityManager.getLinkProperties(underlyingNetwork())
+            ?.dnsServers
+            .orEmpty()
+            .distinct()
+        if (servers.isEmpty()) {
+            throw IOException("Физическая сеть не предоставила DNS-серверы")
+        }
+        return servers
+    }
+
     override fun exchange(context: ExchangeContext, message: ByteArray) {
         throw IOException("Raw DNS exchange is disabled for the Android system resolver")
     }
@@ -38,7 +50,7 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
             TunnelState.dnsStatus.value = "Android DNS: нет физической сети"
             throw exception
         }
-        TunnelState.dnsStatus.value = "DNS-запрос передан Android ($network)"
+        TunnelState.dnsStatus.value = "DNS sing-box передан Android ($network)"
         val cancelled = AtomicBoolean(false)
         context.onCancel(object : Func {
             override fun invoke() {
@@ -68,14 +80,20 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
             }
         } catch (_: UnknownHostException) {
             if (!cancelled.get()) {
-                TunnelState.dnsStatus.value = "Android DNS: имя не найдено для типа $network"
-                context.errorCode(DNS_RCODE_NXDOMAIN)
+                val message =
+                    "Android DNS не смог разрешить запрос типа $network. " +
+                        "Системный резолвер вернул временную ошибку; браузеру отправлен SERVFAIL."
+                TunnelState.dnsStatus.value = message
+                TunnelState.reportError(message)
+                context.errorCode(DNS_RCODE_SERVFAIL)
             }
         } catch (exception: Exception) {
             if (!cancelled.get()) {
                 Log.e(TAG, "Системный DNS-запрос завершился ошибкой", exception)
-                TunnelState.dnsStatus.value =
-                    "Android DNS: ошибка ${exception.javaClass.simpleName}"
+                val message =
+                    "Android DNS: ошибка ${exception.javaClass.simpleName} для типа $network"
+                TunnelState.dnsStatus.value = message
+                TunnelState.reportError(message)
                 context.errorCode(DNS_RCODE_SERVFAIL)
             }
         }
@@ -109,7 +127,6 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
 
     private companion object {
         const val TAG = "AndroidLocalDns"
-        const val DNS_RCODE_NXDOMAIN = 3
         const val DNS_RCODE_SERVFAIL = 2
     }
 }

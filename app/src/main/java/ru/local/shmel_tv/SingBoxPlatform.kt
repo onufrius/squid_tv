@@ -23,6 +23,8 @@ import io.nekohasekai.libbox.StringIterator
 import io.nekohasekai.libbox.TunOptions
 import io.nekohasekai.libbox.WIFIState
 import java.io.IOException
+import java.net.Inet4Address
+import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.NetworkInterface
 
@@ -56,14 +58,19 @@ internal class SingBoxPlatform(
         addPrefixes(options.getInet6Address(), builder::addAddress)
 
         if (options.getAutoRoute()) {
-            if (options.getDNSMode()?.getValue() != Libbox.DNSModeDisabled) {
-                options.getDNSServerAddress().toList().forEach(builder::addDnsServer)
-            }
-            val ipv4Routes: List<RoutePrefix>
-            val ipv6Routes: List<RoutePrefix>
+            val dnsServers = dnsTransport.dnsServers()
+            dnsServers.forEach(builder::addDnsServer)
+            TunnelState.dnsStatus.value =
+                "DNS вне прокси: ${dnsServers.joinToString { it.hostAddress }}"
+            val ipv4Routes: List<IpRoute>
+            val ipv6Routes: List<IpRoute>
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                ipv4Routes = options.getInet4RouteAddress().toList()
-                ipv6Routes = options.getInet6RouteAddress().toList()
+                ipv4Routes = options.getInet4RouteAddress().toList().map {
+                    IpRoute(InetAddress.getByName(it.address()), it.prefix())
+                }
+                ipv6Routes = options.getInet6RouteAddress().toList().map {
+                    IpRoute(InetAddress.getByName(it.address()), it.prefix())
+                }
                 options.getInet4RouteExcludeAddress().toList().forEach {
                     builder.excludeRoute(
                         android.net.IpPrefix(InetAddress.getByName(it.address()), it.prefix())
@@ -75,26 +82,41 @@ internal class SingBoxPlatform(
                     )
                 }
             } else {
-                ipv4Routes = options.getInet4RouteRange().toList()
-                ipv6Routes = options.getInet6RouteRange().toList()
+                ipv4Routes = options.getInet4RouteRange().toList().map {
+                    IpRoute(InetAddress.getByName(it.address()), it.prefix())
+                }
+                ipv6Routes = options.getInet6RouteRange().toList().map {
+                    IpRoute(InetAddress.getByName(it.address()), it.prefix())
+                }
+            }
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                dnsServers.forEach {
+                    builder.excludeRoute(android.net.IpPrefix(it, it.address.size * 8))
+                }
             }
             val hasIpv4Exclusions = options.getInet4RouteExcludeAddress().hasNext()
             val hasIpv6Exclusions = options.getInet6RouteExcludeAddress().hasNext()
-            if (ipv4Routes.isNotEmpty()) {
-                addPrefixes(ipv4Routes.iteratorAdapter(), builder::addRoute)
-            } else if (options.getInet4Address().hasNext() && !hasIpv4Exclusions) {
-                builder.addRoute("0.0.0.0", 0)
-            }
-            if (ipv6Routes.isNotEmpty()) {
-                addPrefixes(ipv6Routes.iteratorAdapter(), builder::addRoute)
-            } else if (options.getInet6Address().hasNext() && !hasIpv6Exclusions) {
-                builder.addRoute("::", 0)
-            }
+            val appliedIpv4Routes = applyRoutes(
+                ipv4Routes,
+                options.getInet4Address().hasNext(),
+                hasIpv4Exclusions,
+                InetAddress.getByName("0.0.0.0"),
+                dnsServers.filterIsInstance<Inet4Address>(),
+                builder
+            )
+            val appliedIpv6Routes = applyRoutes(
+                ipv6Routes,
+                options.getInet6Address().hasNext(),
+                hasIpv6Exclusions,
+                InetAddress.getByName("::"),
+                dnsServers.filterIsInstance<Inet6Address>(),
+                builder
+            )
             routeStatus = buildString {
                 append("IPv4: ")
                 append(
                     routeSummary(
-                        ipv4Routes,
+                        appliedIpv4Routes,
                         options.getInet4Address().hasNext(),
                         hasIpv4Exclusions,
                         "0.0.0.0/0"
@@ -103,12 +125,14 @@ internal class SingBoxPlatform(
                 append("; IPv6: ")
                 append(
                     routeSummary(
-                        ipv6Routes,
+                        appliedIpv6Routes,
                         options.getInet6Address().hasNext(),
                         hasIpv6Exclusions,
                         "::/0"
                     )
                 )
+                append("; DNS вне TUN: ")
+                append(dnsServers.joinToString { it.hostAddress })
             }
         }
 
@@ -252,15 +276,39 @@ internal class SingBoxPlatform(
     }
 
     private fun routeSummary(
-        routes: List<RoutePrefix>,
+        routes: List<IpRoute>,
         hasAddress: Boolean,
         hasExclusions: Boolean,
         fallbackRoute: String
     ): String = when {
-        routes.isNotEmpty() -> routes.joinToString { "${it.address()}/${it.prefix()}" }
+        routes.isNotEmpty() -> routes.joinToString {
+            "${it.address.hostAddress}/${it.prefixLength}"
+        }
         hasAddress && !hasExclusions -> fallbackRoute
         hasAddress -> "no routes; exclusions present"
         else -> "disabled"
+    }
+
+    private fun applyRoutes(
+        routes: List<IpRoute>,
+        hasAddress: Boolean,
+        hasExclusions: Boolean,
+        fallbackAddress: InetAddress,
+        dnsServers: List<InetAddress>,
+        builder: VpnService.Builder
+    ): List<IpRoute> {
+        val requestedRoutes = when {
+            routes.isNotEmpty() -> routes
+            hasAddress && !hasExclusions -> listOf(IpRoute(fallbackAddress, 0))
+            else -> emptyList()
+        }
+        val appliedRoutes = if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            excludeIpAddresses(requestedRoutes, dnsServers)
+        } else {
+            requestedRoutes
+        }
+        appliedRoutes.forEach { builder.addRoute(it.address, it.prefixLength) }
+        return requestedRoutes
     }
 
     private fun List<RoutePrefix>.iteratorAdapter(): RoutePrefixIterator =

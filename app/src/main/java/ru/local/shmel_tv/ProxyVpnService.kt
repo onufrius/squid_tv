@@ -65,6 +65,7 @@ data class TrafficStats(
 
 object TunnelState {
     val status = MutableStateFlow(StatusState())
+    val lastErrorMessage = MutableStateFlow<String?>(null)
     val isRunning = MutableStateFlow(false)
     val traffic = MutableStateFlow(TrafficStats())
     val dnsStatus = MutableStateFlow("Ожидаю DNS-запросы приложений")
@@ -73,6 +74,17 @@ object TunnelState {
     val activeProfileName = MutableStateFlow<String?>(null)
     val isAppVisible = MutableStateFlow(false)
     val stopCompleted = MutableSharedFlow<Unit>()
+
+    fun updateStatus(newStatus: StatusState) {
+        status.value = newStatus
+        if (newStatus.reason.isNotBlank()) {
+            reportError("${newStatus.status}: ${newStatus.reason}")
+        }
+    }
+
+    fun reportError(message: String) {
+        lastErrorMessage.value = message
+    }
 }
 
 class ProxyVpnService : VpnService() {
@@ -114,7 +126,8 @@ class ProxyVpnService : VpnService() {
         }
         stopRequested = false
         terminalFailure = null
-        TunnelState.status.value = StatusState("Проверка...", "")
+        TunnelState.lastErrorMessage.value = null
+        TunnelState.updateStatus(StatusState("Проверка...", ""))
         createNotificationChannel()
         val notification = buildNotification()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
@@ -171,7 +184,7 @@ class ProxyVpnService : VpnService() {
         stopRequested = true
         startJob?.cancel()
         stopTunnel()
-        TunnelState.status.value = StatusState("Отключено", "")
+        TunnelState.updateStatus(StatusState("Отключено", ""))
         TunnelState.isRunning.value = false
         stopSelf()
         super.onRevoke()
@@ -181,7 +194,7 @@ class ProxyVpnService : VpnService() {
         val failure = terminalFailure
         stopTunnel()
         failure?.let {
-            TunnelState.status.value = it
+            TunnelState.updateStatus(it)
             TunnelState.isRunning.value = false
         }
         scope.cancel()
@@ -189,7 +202,7 @@ class ProxyVpnService : VpnService() {
     }
 
     private suspend fun startTunnel(newSettings: ProxySettings) {
-        TunnelState.status.value = StatusState("Проверка...", "")
+        TunnelState.updateStatus(StatusState("Проверка...", ""))
         val healthCheck = ProxyBridge.healthCheck(newSettings, ::protect)
         currentCoroutineContext().ensureActive()
         if (stopRequested) {
@@ -201,7 +214,7 @@ class ProxyVpnService : VpnService() {
             return
         }
         if (healthCheck.status != "Подключено") {
-            TunnelState.status.value = StatusState(healthCheck.status, healthCheck.reason)
+            TunnelState.updateStatus(StatusState(healthCheck.status, healthCheck.reason))
         }
 
         stopTunnelResources(updateState = false)
@@ -210,7 +223,7 @@ class ProxyVpnService : VpnService() {
         TunnelState.tunnelConnectionStatus.value = "Ожидаю TCP-соединения приложений"
         TunnelState.tunRouteStatus.value = "Настраиваю маршруты TUN"
         if (healthCheck.status == "Подключено") {
-            TunnelState.status.value = StatusState("Проверка...", "")
+            TunnelState.updateStatus(StatusState("Проверка...", ""))
         }
 
         val basePath = File(filesDir, "sing-box").apply { mkdirs() }
@@ -305,7 +318,7 @@ class ProxyVpnService : VpnService() {
         stopRequested = true
         terminalFailure = failure
         stopTunnel()
-        TunnelState.status.value = failure
+        TunnelState.updateStatus(failure)
         TunnelState.isRunning.value = false
         stopSelf()
     }
@@ -347,7 +360,7 @@ class ProxyVpnService : VpnService() {
         pfd?.close()
         pfd = null
         if (updateState) {
-            TunnelState.status.value = StatusState("Отключено", "")
+            TunnelState.updateStatus(StatusState("Отключено", ""))
             TunnelState.isRunning.value = false
         }
     }
@@ -514,7 +527,7 @@ class ProxyVpnService : VpnService() {
         val callback = object : ConnectivityManager.NetworkCallback() {
             override fun onAvailable(network: Network) {
                 if (networkLost) {
-                    TunnelState.status.value = StatusState("Проверка...", "")
+                    TunnelState.updateStatus(StatusState("Проверка...", ""))
                 }
                 runHealthCheck()
             }
@@ -522,10 +535,10 @@ class ProxyVpnService : VpnService() {
             override fun onLost(network: Network) {
                 if (TunnelState.isRunning.value) {
                     networkLost = true
-                    TunnelState.status.value = StatusState(
+                    TunnelState.updateStatus(StatusState(
                         "Нет связи с прокси",
                         "Сетевое подключение было потеряно"
-                    )
+                    ))
                     scheduleReconnect()
                     runHealthCheck()
                 }
@@ -556,7 +569,7 @@ class ProxyVpnService : VpnService() {
             if (stopRequested || !TunnelState.isRunning.value) return
             if (result.status != "Подключено") {
                 if (result.status == "Нет связи с прокси") {
-                    TunnelState.status.value = StatusState(result.status, result.reason)
+                    TunnelState.updateStatus(StatusState(result.status, result.reason))
                     scheduleReconnect()
                 } else {
                     reconnectJob?.cancel()
@@ -568,7 +581,7 @@ class ProxyVpnService : VpnService() {
             reconnectJob?.cancel()
             reconnectJob = null
             reconnectStartedAtMs = 0L
-            TunnelState.status.value = StatusState(result.status, "")
+            TunnelState.updateStatus(StatusState(result.status, ""))
             if (networkLost) {
                 networkLost = false
                 restartTunnelAfterNetworkRecovery()
@@ -1003,7 +1016,7 @@ class ProxyVpnService : VpnService() {
 
     private fun reportProxyTrafficError(reason: String) {
         Log.e("ProxyVpnService", reason)
-        TunnelState.status.value = TunnelState.status.value.copy(reason = reason)
+        TunnelState.updateStatus(TunnelState.status.value.copy(reason = reason))
     }
 
     private fun rewriteHttp(headers: ByteArray, host: String): ByteArray {

@@ -37,14 +37,16 @@ class SingBoxConfigTest {
     }
 
     @Test
-    fun dnsUsesSystemResolverWithoutDoHAndQuicUdpIsRejected() {
+    fun appDnsUsesDirectOutboundWhileLocalResolverHandlesProxyNames() {
         val config = SingBoxConfig.create(
             ProxySettings(protocol = "HTTPS", host = "proxy.example", port = 8443)
         )
 
         assertTrue(config.contains("\"type\":\"local\",\"tag\":\"system-dns\""))
-        assertTrue(config.contains("\"port\":53,\"action\":\"hijack-dns\""))
-        assertFalse(config.contains("\"tag\":\"dns-direct\""))
+        assertTrue(config.contains("\"type\":\"direct\",\"tag\":\"dns-direct\""))
+        assertTrue(config.contains("\"port\":[53,853],\"action\":\"route\",\"outbound\":\"dns-direct\""))
+        assertTrue(config.contains("\"dns_mode\":\"disabled\""))
+        assertFalse(config.contains("\"action\":\"hijack-dns\""))
         assertFalse(config.contains("/dns-query"))
         assertFalse(config.contains("cloudflare-dns.com"))
         assertTrue(config.contains("\"network\":\"udp\",\"port\":443,\"action\":\"reject\""))
