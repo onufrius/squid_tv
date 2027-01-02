@@ -385,6 +385,7 @@ class ProxyVpnService : VpnService() {
             setStatusInterval(1_000_000_000L)
             addCommand(Libbox.CommandLog)
             addCommand(Libbox.CommandStatus)
+            addCommand(Libbox.CommandConnections)
         }
         val client = Libbox.newCommandClient(
             object : CommandClientHandler {
@@ -439,8 +440,10 @@ class ProxyVpnService : VpnService() {
                             val outbound = connection.getOutbound()
                                 .takeIf(String::isNotBlank)
                                 ?: connection.getOutboundType().ifBlank { "неизвестен" }
+                            val destination = connection.getDomain()
+                                .ifBlank { connection.displayDestination() }
                             TunnelState.tunnelConnectionStatus.value =
-                                "${connection.getNetwork()} через $outbound"
+                                "${connection.getNetwork()} $destination через $outbound"
                         }
                     }
                 }
