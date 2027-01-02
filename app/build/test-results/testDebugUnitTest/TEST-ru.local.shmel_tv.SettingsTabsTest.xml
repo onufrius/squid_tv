@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="ru.local.shmel_tv.SettingsTabsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-01T23:59:54.318Z" hostname="codespaces-49cf23" time="0.0">
+<testsuite name="ru.local.shmel_tv.SettingsTabsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2027-01-02T01:22:51.621Z" hostname="codespaces-49cf23" time="0.001">
   <properties/>
-  <testcase name="settingsTabsContainAllRequiredSections" classname="ru.local.shmel_tv.SettingsTabsTest" time="0.0"/>
+  <testcase name="settingsTabsContainAllRequiredSections" classname="ru.local.shmel_tv.SettingsTabsTest" time="0.001"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
