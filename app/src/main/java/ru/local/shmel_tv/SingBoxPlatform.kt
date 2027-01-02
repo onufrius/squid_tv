@@ -1,10 +1,13 @@
 package ru.local.shmel_tv
 
 import android.net.ConnectivityManager
+import android.net.Network
 import android.net.NetworkCapabilities
+import android.net.NetworkRequest
 import android.net.VpnService
 import android.os.Build
 import android.system.OsConstants
+import android.util.Log
 import io.nekohasekai.libbox.BridgeOptions
 import io.nekohasekai.libbox.BridgeSession
 import io.nekohasekai.libbox.ConnectionOwner
@@ -27,12 +30,17 @@ import java.net.Inet4Address
 import java.net.Inet6Address
 import java.net.InetAddress
 import java.net.NetworkInterface
+import java.net.SocketException
 
 internal class SingBoxPlatform(
     private val vpnService: VpnService,
     private val onTunEstablished: (android.os.ParcelFileDescriptor) -> Unit
 ) : PlatformInterface {
     private val dnsTransport = AndroidLocalDnsTransport(vpnService)
+    private val connectivityManager =
+        vpnService.getSystemService(ConnectivityManager::class.java)
+    @Volatile private var defaultInterfaceListener: InterfaceUpdateListener? = null
+    @Volatile private var defaultInterfaceCallback: ConnectivityManager.NetworkCallback? = null
 
     override fun localDNSTransport(): LocalDNSTransport = dnsTransport
 
@@ -160,9 +168,59 @@ internal class SingBoxPlatform(
         throw UnsupportedOperationException("Определение владельца соединения отключено")
     }
 
-    override fun startDefaultInterfaceMonitor(listener: InterfaceUpdateListener?) = Unit
+    override fun startDefaultInterfaceMonitor(listener: InterfaceUpdateListener?) {
+        closeDefaultInterfaceMonitor(defaultInterfaceListener)
+        if (listener == null) return
+        defaultInterfaceListener = listener
+        val callback = object : ConnectivityManager.NetworkCallback() {
+            override fun onAvailable(network: Network) = publishDefaultInterface()
 
-    override fun closeDefaultInterfaceMonitor(listener: InterfaceUpdateListener?) = Unit
+            override fun onLost(network: Network) = publishDefaultInterface()
+
+            override fun onLinkPropertiesChanged(
+                network: Network,
+                linkProperties: android.net.LinkProperties
+            ) = publishDefaultInterface()
+        }
+        connectivityManager.registerNetworkCallback(
+            NetworkRequest.Builder()
+                .addCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+                .build(),
+            callback
+        )
+        defaultInterfaceCallback = callback
+        publishDefaultInterface()
+    }
+
+    override fun closeDefaultInterfaceMonitor(listener: InterfaceUpdateListener?) {
+        val callback = defaultInterfaceCallback
+        defaultInterfaceCallback = null
+        if (callback != null) {
+            connectivityManager.unregisterNetworkCallback(callback)
+        }
+        defaultInterfaceListener = null
+    }
+
+    private fun publishDefaultInterface() {
+        val listener = defaultInterfaceListener ?: return
+        val name = dnsTransport.underlyingInterfaceName()
+        if (name.isNullOrBlank()) {
+            listener.updateDefaultInterface("", -1, false, false)
+            return
+        }
+        val networkInterface = try {
+            NetworkInterface.getByName(name)
+        } catch (exception: SocketException) {
+            Log.e(TAG, "Не удалось получить индекс физического интерфейса $name", exception)
+            TunnelState.reportError("Не удалось определить физический интерфейс $name")
+            return
+        }
+        if (networkInterface == null) {
+            TunnelState.reportError("Физический интерфейс $name не найден")
+            return
+        }
+        listener.updateDefaultInterface(name, networkInterface.index, false, false)
+    }
 
     override fun getInterfaces(): NetworkInterfaceIterator {
         val connectivity = vpnService.getSystemService(ConnectivityManager::class.java)
@@ -352,5 +410,9 @@ internal class SingBoxPlatform(
         override fun hasNext(): Boolean = index < values.size
 
         override fun next(): SingBoxNetworkInterface = values[index++]
+    }
+
+    private companion object {
+        const val TAG = "SingBoxPlatform"
     }
 }

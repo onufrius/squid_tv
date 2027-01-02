@@ -24,9 +24,17 @@ internal class AndroidLocalDnsTransport(vpnService: VpnService) : LocalDNSTransp
     override fun raw(): Boolean = false
 
     fun underlyingNetwork(): Network =
-        networkBeforeVpn?.takeIf(::isPhysicalInternetNetwork)
-            ?: findUnderlyingNetwork()
+        currentUnderlyingNetwork()
             ?: throw IOException("Нет физического подключения для системного DNS")
+
+    fun underlyingInterfaceName(): String? =
+        currentUnderlyingNetwork()
+            ?.let(connectivityManager::getLinkProperties)
+            ?.interfaceName
+
+    fun currentUnderlyingNetwork(): Network? =
+        findUnderlyingNetwork()
+            ?: networkBeforeVpn?.takeIf(::isPhysicalInternetNetwork)
 
     fun dnsServers(): List<InetAddress> {
         val servers = connectivityManager.getLinkProperties(underlyingNetwork())
